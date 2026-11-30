@@ -1,3 +1,9 @@
+import {
+  type EditGranularity,
+  type EditMode,
+  DEFAULT_REVIEW_PASS
+} from "./lib/editing.ts";
+
 export interface TypePilotSettings {
   text: string;
   wpm: number;
@@ -8,6 +14,22 @@ export interface TypePilotSettings {
   breakFrequencyVariance: number;
   breakMinSeconds: number;
   breakMaxSeconds: number;
+  /**
+   * Post-draft review pass: after the text is fully typed, re-read and re-type
+   * selected spans (backspace + retype the SAME characters) so longer pastes
+   * sound like a person editing their work. See `src/lib/editing.ts`.
+   *
+   * WHAT is edited is derived deterministically from the pasted text; the edit
+   * knobs below only control its shape. The final text is always identical to
+   * the input — the review pass never rewrites content.
+   */
+  reviewPass: boolean;
+  /** 0-100: probability each eligible review unit is selected for an edit. */
+  editDensity: number;
+  /** Unit of text a review edit operates on. */
+  editGranularity: EditGranularity;
+  /** How a selected review edit is realized. */
+  editMode: EditMode;
 }
 
 export interface TypingStatus {
@@ -51,59 +73,12 @@ export const DEFAULT_SETTINGS: TypePilotSettings = {
   breakFrequencySeconds: 55,
   breakFrequencyVariance: 30,
   breakMinSeconds: 3,
-  breakMaxSeconds: 15
+  breakMaxSeconds: 15,
+  reviewPass: DEFAULT_REVIEW_PASS.enabled,
+  editDensity: DEFAULT_REVIEW_PASS.density,
+  editGranularity: DEFAULT_REVIEW_PASS.granularity,
+  editMode: DEFAULT_REVIEW_PASS.mode
 };
-
-// ---- API mode / console bridge ----
-
-export const API_MODE_STORAGE_KEY = "typepilotApiMode";
-
-/** Marker on every message the bridge and content script exchange. */
-export const BRIDGE_REQUEST_SOURCE = "typepilot-api-request";
-export const BRIDGE_RESPONSE_SOURCE = "typepilot-api-response";
-export const BRIDGE_CONTROL_SOURCE = "typepilot-api-control";
-
-/** Sent from isolated content script to the MAIN-world bridge. */
-export type BridgeControl =
-  | { source: typeof BRIDGE_CONTROL_SOURCE; action: "enable"; version: string }
-  | { source: typeof BRIDGE_CONTROL_SOURCE; action: "disable" };
-
-/** Sent from MAIN-world bridge to isolated content script. */
-export type BridgeRequest =
-  | { source: typeof BRIDGE_REQUEST_SOURCE; id: string; method: "start"; settings: TypePilotSettings }
-  | { source: typeof BRIDGE_REQUEST_SOURCE; id: string; method: "stop" }
-  | { source: typeof BRIDGE_REQUEST_SOURCE; id: string; method: "test" }
-  | { source: typeof BRIDGE_REQUEST_SOURCE; id: string; method: "status" };
-
-/** Sent from isolated content script back to the MAIN-world bridge. */
-export interface BridgeResponse {
-  source: typeof BRIDGE_RESPONSE_SOURCE;
-  id: string;
-  ok: boolean;
-  error?: string;
-  status?: TypingStatus;
-}
-
-// ---- GitHub OAuth (optional sign-in) ----
-
-export const GITHUB_TOKEN_STORAGE_KEY = "typepilotGithubToken";
-export const GITHUB_USER_STORAGE_KEY = "typepilotGithubUser";
-
-/** Minimal GitHub user profile returned by `GET /user`. */
-export interface GithubUser {
-  id: number;
-  login: string;
-  name: string | null;
-  email: string | null;
-  avatar_url: string;
-  html_url: string;
-}
-
-/** Result returned by a successful GitHub OAuth sign-in. */
-export interface GithubAuthResult {
-  token: string;
-  user: GithubUser;
-}
 
 // ---- Frame targeting (background service worker) ----
 

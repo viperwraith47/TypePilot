@@ -8,8 +8,6 @@ Next.js App Router (`website/`). Deployed to Vercel.
 |-----|------|---------|
 | `/` | `src/app/page.tsx` | Marketing home page |
 | `/get` | `src/app/links/page.tsx` | Install/download links |
-| `/ai` | `src/app/ai/page.tsx` | AI integration guide (Claude + TypePilot) |
-| `/api` | `src/app/api/page.tsx` | Console API reference (`window._typepilot`) |
 | `/v3` | `src/app/v3/page.tsx` | v3 launch page |
 | `/mogged` | `src/app/mogged/page.tsx` | Cease-and-desist response + comparison |
 | `/privacy` | `src/app/privacy/page.tsx` | Privacy policy |
@@ -32,7 +30,6 @@ Root layout wraps all pages with:
 | `InstallSteps` | Numbered install steps |
 | `CTASection` | Bottom call-to-action |
 | `FAQ` | Frequently asked questions |
-| `AiGuide` | Full AI setup guide page (contains the Claude skill prompt) |
 | `V3Launch` | v3 launch page content |
 | `Mogged` | Cease-and-desist response page |
 | `BrandClarification` | Brand distinction section |

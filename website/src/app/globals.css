@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand Colors */
-  --color-bg-primary: #000000;
-  --color-bg-secondary: #0a0a0a;
-  --color-bg-tertiary: #111111;
-  --color-bg-subtle: #1a1a1a;
+  /* V1 Brand Colors — from "Type Pilot V1" palette */
+  --color-bg-primary: #002626;      /* Very dark teal — was #000000 */
+  --color-bg-secondary: #0E4749;    /* Dark teal — was #0a0a0a */
+  --color-bg-tertiary: #0E4749;    /* Card bg — was #111111 */
+  --color-bg-subtle: #2a4a4a;       /* Border/subtle — was #1a1a1a */
 
   --color-text-primary: #ffffff;
   --color-text-secondary: #a0a0a0;
   --color-text-tertiary: #666666;
 
-  --color-gold: #c9a84c;
-  --color-gold-hover: #d4b65e;
+  --color-accent: #E0D68A;          /* Muted yellow/cream — was #c9a84c (gold) */
+  --color-accent-hover: #E8E1A8;    /* Hover — was #d4b65e */
+  --color-accent-hover-2: #F0EBA0;  /* Hover 2 — was #e2c97e */
 
-  --color-border: #1a1a1a;
-  --color-border-hover: #333333;
+  --color-teal: #66999B;            /* Teal/blue-green — secondary accent */
+  --color-terracotta: #A24936;      /* Terracotta — was #6b4a4a / #b06a6a */
+
+  --color-border: #2a4a4a;          /* Border — was #1a1a1a */
+  --color-border-hover: #3a5a5a;    /* Hover border — was #333333 */
 
   /* Typography — Google Fonts loaded via <link> in layout.tsx */
   --font-playfair-display:
@@ -43,7 +47,7 @@ html.v3-snap {
 }
 
 body {
-  background-color: #000000;
+  background-color: #002626;
   color: #ffffff;
   font-family:
     "Inter",
@@ -56,13 +60,13 @@ body {
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid #c9a84c;
+  outline: 2px solid #E0D68A;
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background-color: rgba(201, 168, 76, 0.3);
+  background-color: rgba(224, 214, 138, 0.3);
   color: #ffffff;
 }
 
@@ -71,14 +75,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0E4749;
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #3a5a5a;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c9a84c;
+  background: #E0D68A;
 }
 
 /* Skip to content */
@@ -88,8 +92,8 @@ body {
   left: 1rem;
   z-index: 9999;
   padding: 0.5rem 1rem;
-  background: #c9a84c;
-  color: #000;
+  background: #E0D68A;
+  color: #002626;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0.5rem;
   transition: top 0.2s;

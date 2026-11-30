@@ -2,20 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { VERSION_TAG } from "@/lib/version";
 
-type FooterLink = { label: string; href: string; external?: boolean; gold?: boolean };
+type FooterLink = { label: string; href: string; external?: boolean; accent?: boolean };
 
 const productLinks: FooterLink[] = [
   { label: "Features", href: "/#features" },
-  { label: "Install", href: "/#install" },
-  { label: "API", href: "/api" }
+  { label: "Install", href: "/#install" }
 ];
 
 const resourceLinks: FooterLink[] = [
-  { label: "What's New — v3", href: "/v3", gold: true },
+  { label: "What's New — v3", href: "/v3", accent: true },
   { label: "Mogged — the C&D", href: "/mogged" },
   { label: "GitHub", href: "https://github.com/viperwraith47/typepilot", external: true },
-  { label: "Support", href: "https://github.com/viperwraith47/typepilot/issues", external: true },
-  { label: "TypePilot + AI", href: "/ai", gold: true }
+  { label: "Support", href: "https://github.com/viperwraith47/typepilot/issues", external: true }
 ];
 
 const legalLinks: FooterLink[] = [
@@ -38,9 +36,9 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={
-                  link.gold
-                    ? "text-sm text-[#c9a84c] hover:text-[#e2c97e] transition-colors font-medium"
-                    : "text-sm text-[#a0a0a0] hover:text-[#c9a84c] transition-colors"
+                  link.accent
+                    ? "text-sm text-[#E0D68A] hover:text-[#F0EBA0] transition-colors font-medium"
+                    : "text-sm text-[#a0a0a0] hover:text-[#E0D68A] transition-colors"
                 }
               >
                 {link.label}
@@ -49,9 +47,9 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
               <Link
                 href={link.href}
                 className={
-                  link.gold
-                    ? "text-sm text-[#c9a84c] hover:text-[#e2c97e] transition-colors font-medium"
-                    : "text-sm text-[#a0a0a0] hover:text-[#c9a84c] transition-colors"
+                  link.accent
+                    ? "text-sm text-[#E0D68A] hover:text-[#F0EBA0] transition-colors font-medium"
+                    : "text-sm text-[#a0a0a0] hover:text-[#E0D68A] transition-colors"
                 }
               >
                 {link.label}
@@ -66,7 +64,7 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
 
 export function Footer() {
   return (
-    <footer className="bg-[#0a0a0a] border-t border-[#1a1a1a]">
+    <footer className="bg-[#0E4749] border-t border-[#2a4a4a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
@@ -89,7 +87,7 @@ export function Footer() {
           <LinkColumn title="Legal" links={legalLinks} />
         </div>
 
-        <div className="mt-16 pt-8 border-t border-[#1a1a1a] flex flex-col sm:flex-row justify-between gap-4">
+        <div className="mt-16 pt-8 border-t border-[#2a4a4a] flex flex-col sm:flex-row justify-between gap-4">
           <p className="text-xs text-[#a0a0a0]">
             © 2026 Tanush Kulkarni · Noncommercial use free ·{" "}
             <span className="hidden sm:inline">
@@ -99,12 +97,26 @@ export function Footer() {
               href="https://github.com/viperwraith47?utm_source=typepilot&utm_medium=footer&utm_campaign=backlink"
               target="_blank"
               rel="noopener"
-              className="hover:text-[#c9a84c] transition-colors"
+              className="hover:text-[#E0D68A] transition-colors"
             >
               github.com/viperwraith47
             </a>
           </p>
           <p className="text-xs text-[#a0a0a0] tracking-[0.2em] uppercase">{VERSION_TAG}</p>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[#2a4a4a] text-center">
+          <p className="text-xs text-[#a0a0a0]">
+            Made by{" "}
+            <a
+              href="https://github.com/viperwraith47"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E0D68A] hover:text-[#F0EBA0] transition-colors font-medium"
+            >
+              ViperWaith_47
+            </a>
+          </p>
         </div>
       </div>
     </footer>

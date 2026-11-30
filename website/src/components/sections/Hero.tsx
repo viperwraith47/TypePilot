@@ -19,7 +19,7 @@ export function Hero() {
         className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-3xl pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%)"
+            "radial-gradient(ellipse, rgba(224,214,138,0.08) 0%, transparent 70%)"
         }}
       />
       <div
@@ -37,7 +37,7 @@ export function Hero() {
             initial={reduce ? {} : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-6"
+            className="text-[#E0D68A] text-xs font-semibold tracking-[0.3em] uppercase mb-6"
           >
             ✦ {VERSION_TAG} · Free & open source
           </motion.p>

@@ -41,8 +41,7 @@
     "name": "TypePilot",
     "permissions": [
       "storage",
-      "scripting",
-      "identity"
+      "scripting"
     ],
     "host_permissions": [
       "<all_urls>"

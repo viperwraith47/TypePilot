@@ -53,7 +53,7 @@ function FocusSection({
       ref={ref}
       id={id}
       className={cn(
-        "snap-start min-h-screen flex flex-col justify-center border-t border-[#1a1a1a] relative z-10 py-24",
+        "snap-start min-h-screen flex flex-col justify-center border-t border-[#2a4a4a] relative z-10 py-24",
         className
       )}
     >
@@ -108,7 +108,7 @@ const COMPARE: { feature: string; origin: string; rival: string }[] = [
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
+    <p className="text-[#E0D68A] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
       {children}
     </p>
   );
@@ -135,18 +135,18 @@ export default function V3Launch() {
     <MotionConfig reducedMotion="user">
       <motion.div
         aria-hidden
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#c9a84c] origin-left z-50"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#E0D68A] origin-left z-50"
         style={{ scaleX: scrollYProgress }}
       />
 
       <Navbar />
-      <main className="relative min-h-screen bg-black overflow-hidden">
+      <main className="relative min-h-screen bg-[#002626] overflow-hidden">
         {/* Parallax background layers (fixed so they drift behind every slide) */}
         <motion.div
           aria-hidden
           className="fixed top-[-120px] left-1/2 -translate-x-1/2 w-[760px] h-[420px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse, rgba(201,168,76,0.10) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(224,214,138,0.10) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowHero })
           }}
         />
@@ -154,7 +154,7 @@ export default function V3Launch() {
           aria-hidden
           className="fixed top-1/3 -left-40 w-[560px] h-[560px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(224,214,138,0.05) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowMid })
           }}
         />
@@ -162,7 +162,7 @@ export default function V3Launch() {
           aria-hidden
           className="fixed bottom-1/4 -right-40 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(224,214,138,0.05) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowLow })
           }}
         />
@@ -256,9 +256,9 @@ export default function V3Launch() {
               {WHATS_NEW.map((f) => (
                 <div
                   key={f.title}
-                  className="rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 transition-colors hover:border-[#2a2a2a]"
+                  className="rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6 transition-colors hover:border-[#3a5a5a]"
                 >
-                  <div className="text-[#c9a84c] mb-4">{f.icon}</div>
+                  <div className="text-[#E0D68A] mb-4">{f.icon}</div>
                   <h3 className="text-lg font-semibold text-white mb-2">{f.title}</h3>
                   <p className="text-sm text-[#a0a0a0] leading-relaxed">{f.body}</p>
                 </div>
@@ -284,7 +284,7 @@ export default function V3Launch() {
                 "Press Start. TypePilot detects the editor and types character by character, confirming each keystroke landed before moving on."
               ].map((step, i) => (
                 <li key={i} className="flex gap-4">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-full border border-[#c9a84c] text-[#c9a84c] text-sm font-semibold flex items-center justify-center">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full border border-[#E0D68A] text-[#E0D68A] text-sm font-semibold flex items-center justify-center">
                     {i + 1}
                   </span>
                   <p className="text-[#a0a0a0] text-base leading-relaxed pt-1">{step}</p>
@@ -308,7 +308,7 @@ export default function V3Launch() {
               {WHERE_IT_WORKS.map((p) => (
                 <div
                   key={p.name}
-                  className="rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6"
+                  className="rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6"
                 >
                   <h3 className="text-base font-semibold text-white mb-1">{p.name}</h3>
                   <p className="text-sm text-[#a0a0a0] leading-relaxed">{p.note}</p>
@@ -340,14 +340,14 @@ export default function V3Launch() {
               your Google account — leaving a permission paper trail on your school login.
             </p>
 
-            <div className="overflow-x-auto rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/60 backdrop-blur-sm">
+            <div className="overflow-x-auto rounded-xl border border-[#2a4a4a] bg-[#0E4749]/60 backdrop-blur-sm">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1a1a1a]">
+                  <tr className="border-b border-[#2a4a4a]">
                     <th scope="col" className="py-4 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#a0a0a0]">
                       Feature
                     </th>
-                    <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#c9a84c]">
+                    <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#E0D68A]">
                       TypePilot v3
                     </th>
                     <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#a0a0a0]">
@@ -357,19 +357,19 @@ export default function V3Launch() {
                 </thead>
                 <tbody>
                   {COMPARE.map((row) => (
-                    <tr key={row.feature} className="border-b border-[#1a1a1a] last:border-0">
+                    <tr key={row.feature} className="border-b border-[#2a4a4a] last:border-0">
                       <th scope="row" className="py-4 px-4 text-sm font-medium text-white align-top">
                         {row.feature}
                       </th>
                       <td className="py-4 px-4 text-sm text-[#d8d8d8] align-top">
                         <span className="inline-flex items-start gap-2">
-                          <Check size={16} className="text-[#c9a84c] mt-0.5 flex-shrink-0" aria-hidden />
+                          <Check size={16} className="text-[#E0D68A] mt-0.5 flex-shrink-0" aria-hidden />
                           <span>{row.origin}</span>
                         </span>
                       </td>
                       <td className="py-4 px-4 text-sm text-[#8a8a8a] align-top">
                         <span className="inline-flex items-start gap-2">
-                          <X size={16} className="text-[#6b4a4a] mt-0.5 flex-shrink-0" aria-hidden />
+                          <X size={16} className="text-[#A24936] mt-0.5 flex-shrink-0" aria-hidden />
                           <span>{row.rival}</span>
                         </span>
                       </td>
@@ -395,9 +395,9 @@ export default function V3Launch() {
             >
               Questions about v3.
             </h2>
-            <div className="border-t border-[#1a1a1a]">
+            <div className="border-t border-[#2a4a4a]">
               {V3_FAQ.map((item) => (
-                <div key={item.q} className="py-6 border-b border-[#1a1a1a]">
+                <div key={item.q} className="py-6 border-b border-[#2a4a4a]">
                   <h3 className="text-base font-semibold text-white mb-2">{item.q}</h3>
                   <p className="text-sm text-[#a0a0a0] leading-relaxed">{item.a}</p>
                 </div>
@@ -407,7 +407,7 @@ export default function V3Launch() {
         </FocusSection>
 
         {/* ── Slide 7 · Final CTA ──────────────────────────────── */}
-        <section className="snap-start min-h-screen flex flex-col justify-center border-t border-[#1a1a1a] relative z-10 py-24">
+        <section className="snap-start min-h-screen flex flex-col justify-center border-t border-[#2a4a4a] relative z-10 py-24">
           <motion.div
             className="max-w-3xl mx-auto px-4 sm:px-6 text-center"
             initial={{ opacity: 0, y: 40 }}
@@ -432,14 +432,9 @@ export default function V3Launch() {
             </div>
             <p className="mt-8 text-sm text-[#a0a0a0]">
               New here?{" "}
-              <Link href="/" className="text-[#c9a84c] hover:underline">
+              <Link href="/" className="text-[#E0D68A] hover:underline">
                 See what TypePilot does
-              </Link>{" "}
-              or read the{" "}
-              <Link href="/ai" className="text-[#c9a84c] hover:underline">
-                AI integration guide
-              </Link>
-              .
+              </Link>.
             </p>
           </motion.div>
         </section>

@@ -47,7 +47,7 @@ const features = [
 export function FeatureGrid() {
   const reduce = useReducedMotion();
   return (
-    <section id="features" className="py-24 lg:py-32 bg-[#0a0a0a]">
+    <section id="features" className="py-24 lg:py-32 bg-[#0E4749]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="What it does"
@@ -71,10 +71,10 @@ export function FeatureGrid() {
                     }
               }
               whileHover={reduce ? undefined : { y: -4 }}
-              className="bg-[#111] border border-[#1a1a1a] rounded-xl p-8 transition-all hover:border-[rgba(201,168,76,0.35)] hover:shadow-[0_0_40px_rgba(201,168,76,0.08)]"
+              className="bg-[#0E4749] border border-[#2a4a4a] rounded-xl p-8 transition-all hover:border-[rgba(224,214,138,0.35)] hover:shadow-[0_0_40px_rgba(224,214,138,0.08)]"
             >
-              <div className="w-12 h-12 rounded-lg bg-[rgba(201,168,76,0.1)] flex items-center justify-center mb-5">
-                <f.icon size={22} className="text-[#c9a84c]" />
+              <div className="w-12 h-12 rounded-lg bg-[rgba(224,214,138,0.1)] flex items-center justify-center mb-5">
+                <f.icon size={22} className="text-[#E0D68A]" />
               </div>
               <h3
                 className="text-xl font-semibold text-white mb-2"

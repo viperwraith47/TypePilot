@@ -16,11 +16,11 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0a0a0a",
+          background: "#0E4749",
           color: "#ffffff"
         }}
       >
-        <div style={{ color: "#c9a84c", fontSize: 28, letterSpacing: 6, textTransform: "uppercase" }}>
+        <div style={{ color: "#E0D68A", fontSize: 28, letterSpacing: 6, textTransform: "uppercase" }}>
           Free · Open Source · Chrome · Edge · Firefox
         </div>
         <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.05 }}>

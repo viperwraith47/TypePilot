@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#161512" />
+      <stop offset="50%" stop-color="#0a0a09" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+
+    <!-- Liquid Glass Key Base & Shadow -->
+    <linearGradient id="keyOuterBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.6" />
+      <stop offset="40%" stop-color="#c9a84c" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#4a3b18" stop-opacity="0.4" />
+    </linearGradient>
+
+    <linearGradient id="keySurface" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1c1a17" />
+      <stop offset="50%" stop-color="#121110" />
+      <stop offset="100%" stop-color="#0c0b0a" />
+    </linearGradient>
+
+    <!-- Rich Gold Gradients -->
+    <linearGradient id="goldPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae8a4" />
+      <stop offset="25%" stop-color="#eac86c" />
+      <stop offset="60%" stop-color="#c9a84c" />
+      <stop offset="100%" stop-color="#9a7627" />
+    </linearGradient>
+
+    <linearGradient id="goldFlight" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#fae8a4" />
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="goldWings" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a671d" />
+      <stop offset="30%" stop-color="#eac86c" />
+      <stop offset="50%" stop-color="#fae8a4" />
+      <stop offset="70%" stop-color="#eac86c" />
+      <stop offset="100%" stop-color="#8a671d" />
+    </linearGradient>
+
+    <!-- Glass Specular Reflection -->
+    <linearGradient id="glassSheen" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="35%" stop-color="#c9a84c" stop-opacity="0.08" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="keyGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="
+        0.8 0 0 0 0.78
+        0 0.65 0 0 0.65
+        0 0 0.3 0 0.3
+        0 0 0 0.25 0" />
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Black Base Canvas -->
+  <rect width="512" height="512" fill="#000000" />
+  
+  <!-- Subtle Ambient Radial Glow -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+
+  <!-- Outer Glass/App Icon Squircle Frame -->
+  <rect x="36" y="36" width="440" height="440" rx="96" fill="none" stroke="url(#keyOuterBorder)" stroke-width="2.5" />
+
+  <!-- Centered Floating Keycap Container with Key Depth -->
+  <g filter="url(#keyGlow)">
+    <!-- Keycap Outer Rim / Shadow Base (isometric keyboard key feel) -->
+    <rect x="86" y="90" width="340" height="340" rx="68" fill="#090807" stroke="#2a2416" stroke-width="2" />
+    
+    <!-- Keycap Beveled Top Surface (Indented concave keycap feel) -->
+    <rect x="104" y="104" width="304" height="304" rx="54" fill="url(#keySurface)" stroke="url(#keyOuterBorder)" stroke-width="1.5" />
+
+    <!-- Subtle Glass Reflection over Keycap Top -->
+    <rect x="104" y="104" width="304" height="152" rx="54" fill="url(#glassSheen)" />
+  </g>
+
+  <!-- Core Mark: Precision Aviator Flight-Path / Pilot Wings & Stylized "T" -->
+  <g id="typepilot-core">
+    <!-- Subtle Aviator Wing / Flight Vector Horizon Accents -->
+    <path d="M 124 212 L 194 212 L 214 228 L 140 228 Z" fill="url(#goldFlight)" opacity="0.65" />
+    <path d="M 388 212 L 318 212 L 298 228 L 372 228 Z" fill="url(#goldFlight)" opacity="0.65" />
+
+    <!-- Flight Trail Chevrons (Navigation & Simulation Motion) -->
+    <path d="M 230 156 L 256 178 L 282 156" fill="none" stroke="url(#goldPrimary)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+    <path d="M 238 140 L 256 156 L 274 140" fill="none" stroke="url(#goldPrimary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+
+    <!-- Aerodynamic Horizontal Bar of "T" (Sculpted Wings / Flight Path) -->
+    <!-- Top Bar with Precision Aviation Wing Angle -->
+    <path d="M 152 204 C 152 197 157 192 164 192 L 348 192 C 355 192 360 197 360 204 L 354 224 C 352 230 347 234 340 234 L 284 234 L 284 340 C 284 350 274 358 264 358 L 248 358 C 238 358 228 350 228 340 L 228 234 L 172 234 C 165 234 160 230 158 224 Z" 
+          fill="url(#goldPrimary)" 
+          filter="url(#subtleGlow)" />
+
+    <!-- Top Wing Highlights: Sleek Bevel Cutout Lines for High-End Watchmaker/Aerospace Finish -->
+    <path d="M 170 202 L 256 202 L 342 202" fill="none" stroke="#fae8a4" stroke-width="2.5" stroke-linecap="round" opacity="0.95" />
+    <path d="M 256 216 L 256 348" fill="none" stroke="#fae8a4" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+
+    <!-- Navigation Waypoint / Cursor Indicator Dot at Base of T (Typing Prompt Cursor + Flight Waypoint) -->
+    <polygon points="256,368 266,380 256,392 246,380" fill="url(#goldPrimary)" />
+    
+    <!-- Left and Right Wing Tip Radar / Key Indicator Pips -->
+    <circle cx="140" cy="220" r="3" fill="#fae8a4" opacity="0.8" />
+    <circle cx="372" cy="220" r="3" fill="#fae8a4" opacity="0.8" />
+  </g>
+</svg>

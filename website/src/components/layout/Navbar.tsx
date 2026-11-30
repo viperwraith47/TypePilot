@@ -8,12 +8,11 @@ import { InstallButton } from "@/components/ui/InstallButton";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "V3", href: "/v3", gold: true },
+  { label: "V3", href: "/v3", accent: true },
   { label: "Features", href: "/#features" },
   { label: "Install", href: "/#install" },
   { label: "GitHub", href: "https://github.com/viperwraith47/typepilot", external: true },
-  { label: "Support", href: "https://github.com/viperwraith47/typepilot/issues", external: true },
-  { label: "TypePilot + AI", href: "/ai", gold: true }
+  { label: "Support", href: "https://github.com/viperwraith47/typepilot/issues", external: true }
 ];
 
 export function Navbar() {
@@ -32,7 +31,7 @@ export function Navbar() {
       className={cn(
         "fixed top-0 inset-x-0 z-40 transition-all duration-300",
         scrolled
-          ? "bg-black/90 backdrop-blur-md border-b border-[#1a1a1a]"
+          ? "bg-[#002626]/90 backdrop-blur-md border-b border-[#2a4a4a]"
           : "bg-transparent"
       )}
     >
@@ -48,7 +47,7 @@ export function Navbar() {
               priority
             />
             <span
-              className="text-xl font-semibold text-white group-hover:text-[#c9a84c] transition-colors"
+              className="text-xl font-semibold text-white group-hover:text-[#E0D68A] transition-colors"
               style={{ fontFamily: "var(--font-playfair-display)" }}
             >
               TypePilot
@@ -57,7 +56,7 @@ export function Navbar() {
           <Link
             href="/v3"
             aria-label="TypePilot v3 — what's new"
-            className="text-xl font-semibold text-[#c9a84c] hover:text-[#e2c97e] transition-colors"
+            className="text-xl font-semibold text-[#E0D68A] hover:text-[#F0EBA0] transition-colors"
             style={{ fontFamily: "var(--font-playfair-display)" }}
           >
             v3
@@ -71,8 +70,8 @@ export function Navbar() {
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={
-                link.gold
-                  ? "text-sm text-[#c9a84c] hover:text-[#e2c97e] tracking-wide transition-colors font-medium"
+                link.accent
+                  ? "text-sm text-[#E0D68A] hover:text-[#F0EBA0] tracking-wide transition-colors font-medium"
                   : "text-sm text-[#a0a0a0] hover:text-white tracking-wide transition-colors"
               }
             >
@@ -92,7 +91,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-black/95 backdrop-blur-md border-t border-[#1a1a1a]">
+        <div className="lg:hidden bg-[#002626]/95 backdrop-blur-md border-t border-[#2a4a4a]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <a
@@ -101,8 +100,8 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={
-                  link.gold
-                    ? "text-base text-[#c9a84c] hover:text-[#e2c97e] tracking-wide font-medium"
+                  link.accent
+                    ? "text-base text-[#E0D68A] hover:text-[#F0EBA0] tracking-wide font-medium"
                     : "text-base text-[#a0a0a0] hover:text-white tracking-wide"
                 }
               >

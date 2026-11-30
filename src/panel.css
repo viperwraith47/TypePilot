@@ -1,58 +1,85 @@
 /*
- * TypePilot — Liquid Glass UI
- * Clean, modern design inspired by Apple's Liquid Glass aesthetic.
- * Uses system fonts (SF Pro) and CSS backdrop-filter for glassmorphism.
+ * TypePilot side panel — brass-on-petrol instrument panel.
+ *
+ * Design principles applied (Apple HIG translated for a web side panel):
+ *  - Two layers: content sits on opaque surfaces; no blur/glass in the
+ *    content layer, so nothing needs a reduced-transparency fallback.
+ *  - Semantic tokens: one accent (brass) for interactive + brand; success
+ *    and error carry state. Every text token is >= 4.5:1 on its surface.
+ *  - Type floor 13.5px (10pt desktop minimum); body 14px; title 21px.
+ *  - Control floors: hit regions >= 28px (21pt) tall; buttons 40px.
+ *  - Appearance follows the system (prefers-color-scheme); no in-app switch.
+ *  - Reduced motion, increased contrast, and keyboard focus all have answers.
  */
 
 :root {
-  /* Dark theme (default) — Liquid Glass palette */
-  --bg-primary: #000000;
-  --bg-secondary: rgba(15, 15, 15, 0.65);
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-glass-strong: rgba(255, 255, 255, 0.08);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(255, 255, 255, 0.16);
-  --text-primary: #ffffff;
-  --text-secondary: #c7c7c7;
-  --text-tertiary: #7a7a7a;
-  --gold: #c9a84c;
-  --gold-hover: #d4b65e;
-  --gold-soft: rgba(201, 168, 76, 0.12);
-  --gold-glow: rgba(201, 168, 76, 0.35);
-  --gold-glass: rgba(201, 168, 76, 0.15);
-  --success: #6fc89a;
-  --error: #e36b73;
-  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+
+  /* Surfaces */
+  --surface-page: #002626;
+  --surface-card: #01302e;
+  --surface-hover: #033a37;
+  --surface-inset: #001d1c;
+
+  /* Content */
+  --text-primary: #f2f7f5;
+  --text-secondary: #b9c9c4;
+  --text-tertiary: #8fa6a0;
+
+  /* Accent — brass, for interactive elements and brand only */
+  --accent: #e0d68a;        /* 10.9:1 on page */
+  --accent-hover: #e8e1a8;
+  --accent-soft: rgba(224, 214, 138, 0.14);
+  --accent-on: #002626;    /* text on accent fills, 10.9:1 */
+
+  /* State */
+  --success: #6fc89a;      /* 8.0:1 on page */
+  --error: #e58a70;       /* 6.3:1 on page */
+  --error-surface: #193531;        /* error text on it: 5.1:1 */
+  --error-surface-strong: #213d37; /* hover, error text on it: 4.6:1 */
+
+  /* Lines */
+  --border: rgba(185, 201, 196, 0.16);
+  --border-strong: rgba(185, 201, 196, 0.34);
+
+  /* Keyboard focus ring, 9.7:1 on card */
+  --focus: #e0d68a;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* ── Light theme ── */
+/* Light appearance — follows the system, set by prefers-color-scheme */
 body[data-theme="light"] {
-  --bg-primary: #f5f0e8;
-  --bg-secondary: rgba(237, 232, 223, 0.7);
-  --bg-glass: rgba(255, 255, 255, 0.18);
-  --bg-glass-strong: rgba(255, 255, 255, 0.28);
-  --border-glass: rgba(255, 255, 255, 0.22);
-  --border-glass-hover: rgba(255, 255, 255, 0.35);
-  --text-primary: #1a1a1a;
-  --text-secondary: #5a5a5a;
-  --text-tertiary: #8a8a8a;
-  --gold: #9a6f00;
-  --gold-hover: #b08000;
-  --gold-soft: rgba(154, 111, 0, 0.12);
-  --gold-glow: rgba(154, 111, 0, 0.30);
-  --gold-glass: rgba(154, 111, 0, 0.12);
-  --success: #4a9d5a;
-  --error: #e36b73;
-  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.12);
   color-scheme: light;
+
+  --surface-page: #f5f0e8;
+  --surface-card: #fdfaf2;
+  --surface-hover: #f0e9dc;
+  --surface-inset: #ffffff;
+
+  --text-primary: #232120;
+  --text-secondary: #56514a;
+  --text-tertiary: #6b665e;
+
+  --accent: #6e6233;       /* 5.4:1 on page */
+  --accent-hover: #5c5130; /* 6.9:1 on page */
+  --accent-soft: rgba(110, 98, 51, 0.12);
+  --accent-on: #fffdf6;    /* 5.8:1 on accent fills */
+
+  --success: #217a3f;     /* 4.7:1 on page */
+  --error: #8a3b2a;       /* 6.8:1 on page */
+  --error-surface: #f4ebe2;        /* error text on it: 6.5:1 */
+  --error-surface-strong: #ebdbd2; /* hover, error text on it: 6.0:1 */
+
+  --border: rgba(35, 33, 32, 0.16);
+  --border-strong: rgba(35, 33, 32, 0.36);
+
+  --focus: #6e6233;
 }
 
-/* ── Base reset & glass shell ── */
+/* ── Base ── */
 
 * {
   box-sizing: border-box;
@@ -60,679 +87,598 @@ body[data-theme="light"] {
 
 body {
   margin: 0;
-  min-width: 420px;
-  min-height: 100vh;
-  overflow-y: auto;
-  background:
-    radial-gradient(circle at top left, var(--gold-glass), transparent 36%),
-    radial-gradient(circle at bottom right, var(--gold-glass), transparent 28%),
-    var(--bg-primary);
+  background: var(--surface-page);
   color: var(--text-primary);
+  font: 400 14px/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* The main shell is a thin, clean container with padded glass layers */
-.glass-shell {
-  padding: 20px;
+.shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 /* ── Header ── */
 
-.glass-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border-radius: 20px;
-  background: var(--bg-glass-strong);
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+.header {
+  padding: 2px 2px 0;
 }
 
-.glass-header__left {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.glass-title {
+.header__title {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded",
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
   color: var(--text-primary);
 }
 
-.glass-subtitle {
-  margin: 0;
-  font-size: 12px;
+.header__subtitle {
+  margin: 3px 0 0;
+  font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.glass-theme-toggle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--border-glass);
-  background: var(--bg-glass);
-  backdrop-filter: blur(10px) saturate(180%);
-  cursor: pointer;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  padding: 0;
-}
-
-.glass-theme-toggle:hover {
-  border-color: var(--border-glass-hover);
-  background: var(--bg-glass-strong);
-  transform: scale(1.05);
-}
-
-/* ── Status bar ── */
-
-.glass-status {
-  padding: 12px 18px;
-  border-radius: 16px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
-  font-size: 13px;
-  line-height: 1.4;
   color: var(--text-secondary);
-  backdrop-filter: blur(10px) saturate(180%);
-  -webkit-backdrop-filter: blur(10px) saturate(180%);
-  min-height: 38px;
+}
+
+/* ── Status ── */
+
+.status {
   display: flex;
   align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-card);
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.glass-status.running {
-  border-color: var(--gold-glass);
-  color: var(--gold);
-  box-shadow: 0 0 16px rgba(201, 168, 76, 0.15);
+/* The caret is the panel's signature: a text-cursor that blinks while the
+   engine types. State always lives in the text too — never color alone. */
+.status__caret {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 18px;
+  border-radius: 1.5px;
+  background: var(--text-tertiary);
 }
 
-.glass-status.error {
-  border-color: rgba(227, 107, 115, 0.35);
+.status__text {
+  min-width: 0;
+}
+
+.status--running,
+.status--done {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.status--running .status__caret,
+.status--done .status__caret {
+  background: var(--success);
+}
+
+.status--running .status__caret {
+  animation: caret-blink 1.1s steps(2, start) infinite;
+}
+
+.status--error {
   color: var(--error);
+  border-color: var(--error);
+  background: var(--error-surface);
 }
 
-.glass-status.done {
-  border-color: var(--gold-glass);
-  color: var(--gold);
+.status--error .status__caret {
+  background: var(--error);
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 /* ── Form ── */
 
-.glass-form {
+.form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
-/* ── Glass card (reusable container) ── */
+/* ── Card (content surface — opaque, never glass) ── */
 
-.glass-card {
-  background: var(--bg-glass-strong);
-  border: 1px solid var(--border-glass);
-  border-radius: 20px;
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  overflow: hidden;
-  transition: all 0.15s ease;
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 
-.glass-card:hover {
-  border-color: var(--border-glass-hover);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* ── Text input card (collapsible) ── */
-
-.glass-card--text {
-  border-radius: 20px;
-}
-
-.glass-card--text.collapsed .text-card__body {
-  max-height: 0;
-  opacity: 0;
-  padding: 0 20px;
-}
-
-.glass-card--text.expanded .text-card__body {
-  max-height: 240px;
-  opacity: 1;
-  padding: 16px 20px;
-}
+/* ── Text card (collapsible) ── */
 
 .text-card__toggle {
   width: 100%;
-  padding: 14px 20px;
-  background: none;
-  border: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: inherit;
-  color: inherit;
-  transition: all 0.15s ease;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 13px;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .text-card__toggle:hover {
-  background: var(--bg-glass);
+  background: var(--surface-hover);
 }
 
 .text-card__label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
 }
 
-.text-card__chevron {
-  font-size: 11px;
+.chevron {
+  flex: 0 0 auto;
   color: var(--text-tertiary);
-  transition: transform 0.25s ease;
-  margin-left: 8px;
+  transition: transform 0.2s ease, color 0.15s ease;
 }
 
-.text-card__chevron.open {
+.text-card__toggle:hover .chevron {
+  color: var(--text-secondary);
+}
+
+.chevron--open {
   transform: rotate(180deg);
 }
 
 .text-card__body {
-  transition: max-height 0.25s ease, opacity 0.25s ease;
   overflow: hidden;
+  max-height: 320px;
+  padding: 0 16px;
+  opacity: 1;
+  transition: max-height 0.2s ease, opacity 0.2s ease;
 }
 
-.text-card__body.open textarea {
-  opacity: 1;
-  transform: translateY(0);
+.text-card--collapsed .text-card__body {
+  max-height: 0;
+  opacity: 0;
 }
 
 .text-card__body textarea {
   width: 100%;
+  display: block;
+  min-height: 140px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
   resize: vertical;
-  min-height: 150px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-inset);
   color: var(--text-primary);
-  font: inherit;
-  line-height: 1.45;
-  font-size: 13px;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.text-card__body.open textarea {
-  opacity: 1;
-  transform: translateY(0);
+  font: 400 14px/1.5 var(--font-body);
 }
 
 textarea::placeholder {
   color: var(--text-tertiary);
+  opacity: 1;
 }
 
 textarea:focus {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-color: var(--gold);
+  border-color: var(--focus);
 }
 
-/* ── Settings tabs ── */
+/* ── Settings: segmented control ── */
 
-.glass-tabs {
+.segment {
   display: flex;
   gap: 4px;
+  margin: 12px 16px 4px;
   padding: 4px;
-  margin: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-inset);
 }
 
-.glass-tab {
+.segment__option {
   flex: 1;
-  padding: 8px 4px;
-  border-radius: 12px;
+  min-height: 34px;
+  padding: 5px 8px;
   border: none;
+  border-radius: 7px;
   background: transparent;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  border: 1px solid transparent;
-}
-
-.glass-tab:hover {
   color: var(--text-secondary);
-  border-color: var(--border-glass);
+  font: 600 13.5px var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.glass-tab.active {
-  color: var(--gold);
-  border-color: var(--gold-glass);
-  background: var(--gold-soft);
-  box-shadow: 0 0 12px rgba(201, 168, 76, 0.15);
+.segment__option:hover {
+  color: var(--text-primary);
 }
 
-.glass-tab-content {
-  padding: 0 20px 20px;
+.segment__option[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.settings-body {
+  padding: 6px 16px 16px;
 }
 
 /* ── Mix rows ── */
 
 .mix-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border-glass);
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .mix-row:last-child {
   border-bottom: none;
 }
 
-.mr-label {
-  width: 120px;
-  flex-shrink: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
+/* Narrow panels: label + value share a line, slider wraps below. */
+.mix-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: 500 13.5px/1.3 var(--font-mono);
   color: var(--text-secondary);
-  text-transform: uppercase;
 }
 
-.mr-track-wrap {
-  flex: 1;
-  padding: 0 4px;
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg,
-    var(--gold) var(--pct, 40%),
-    var(--border-glass) var(--pct, 40%));
-  cursor: pointer;
-  border-radius: 1px;
-  --pct: 40%;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 2px solid rgba(0, 0, 0, 0.5);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: all 0.15s ease;
-  cursor: pointer;
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 2px solid rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-}
-
-input[type="range"]:focus {
-  outline: none;
-}
-
-input[type="range"]:focus::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.2);
-  border-color: var(--gold);
-}
-
-.mr-val {
-  width: 64px;
-  flex-shrink: 0;
-  text-align: right;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--gold);
+.mix-row__value {
+  flex: 0 0 auto;
+  font: 700 13.5px var(--font-mono);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.mr-val em {
+.mix-row__value em {
   font-style: normal;
-  font-size: 11px;
   font-weight: 500;
-  opacity: 0.7;
+  margin-left: 3px;
+  color: var(--text-tertiary);
+}
+
+.mix-row__track {
+  flex: 1 1 100%;
+  order: 2;
+  padding: 4px 0;
+}
+
+/* Wider panels: one line — label | slider | value. */
+@media (min-width: 421px) {
+  .mix-row {
+    flex-wrap: nowrap;
+  }
+
+  .mix-row__name {
+    flex: 0 0 116px;
+  }
+
+  .mix-row__track {
+    order: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* Sliders: the input box is the hit region — 28px tall (21pt, above the
+   20pt desktop minimum) even though the drawn track is 3px. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--pct, 50%),
+    var(--border-strong) var(--pct, 50%)
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--pct, 50%),
+    var(--border-strong) var(--pct, 50%)
+  );
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* ── Action buttons ── */
 
-.glass-actions {
+.actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
 }
 
-.glass-button {
-  flex: 1;
-  border: none;
-  border-radius: 999px;
+.btn {
+  flex: 1 1 140px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: 600 14px var(--font-body);
   cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 12px 20px;
-  transition: all 0.15s ease;
-  backdrop-filter: blur(10px) saturate(180%);
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.glass-button:hover {
-  transform: translateY(-1px);
+.btn:hover {
+  border-color: var(--text-tertiary);
 }
 
-.glass-button:focus-visible {
-  outline: 2px solid var(--gold);
+/* Press state on every custom button. */
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.btn--primary:hover {
+  border-color: transparent;
+  background: var(--accent-hover);
+}
+
+/* Stop is the likely action while typing runs, so it gets the strong style.
+   Destructive role: quiet fill, error color, no accent. */
+.btn--stop {
+  border-color: var(--error);
+  background: var(--error-surface);
+  color: var(--error);
+}
+
+.btn--stop:hover {
+  border-color: var(--error);
+  background: var(--error-surface-strong);
+}
+
+/* ── Settings: editing controls (review pass) ── */
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.field-row:last-child {
+  border-bottom: none;
+}
+
+.field-row__label {
+  font: 500 13.5px/1.3 var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.field-row__control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Switch — the hit region is the full track so it meets the 28px floor. */
+.switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.switch--on {
+  background: var(--accent);
+}
+
+.switch__knob {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface-page);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.switch--on .switch__knob {
+  transform: translateX(16px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.glass-button--primary {
-  background: var(--gold);
-  color: var(--bg-primary);
-  border: 1px solid var(--gold);
-  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+/* Radio group — exclusive single-choice knobs. */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.glass-button--primary:hover {
-  background: var(--gold-hover);
-  border-color: var(--gold-hover);
-  box-shadow: 0 6px 24px rgba(201, 168, 76, 0.35);
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  font: 600 13.5px var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.glass-button--secondary {
-  background: rgba(227, 107, 115, 0.15);
-  color: var(--error);
-  border: 1px solid rgba(227, 107, 115, 0.3);
-}
-
-.glass-button--secondary:hover {
-  background: rgba(227, 107, 115, 0.25);
-  border-color: rgba(227, 107, 115, 0.5);
-  box-shadow: 0 4px 20px rgba(227, 107, 115, 0.2);
-}
-
-.glass-button:not(.glass-button--primary):not(.glass-button--secondary) {
-  background: var(--bg-glass);
+.radio-option:hover {
   color: var(--text-primary);
-  border: 1px solid var(--border-glass);
 }
 
-.glass-button:not(.glass-button--primary):not(.glass-button--secondary):hover {
-  border-color: var(--border-glass-hover);
-  background: var(--bg-glass-strong);
+.radio-option input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 2px solid var(--text-tertiary);
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-/* ── Footer ── */
+.radio-option input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
 
-.glass-footer {
+.radio-option input:checked + .radio-option__label {
+  color: var(--text-primary);
+}
+
+.radio-option__label {
+  white-space: nowrap;
+}
+
+.footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px;
-}
-
-.footer-brand {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 300;
-  font-style: italic;
+  gap: 12px;
+  padding: 2px 2px 6px;
+  font-size: 13.5px;
   color: var(--text-tertiary);
 }
 
-.footer-version {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+.footer__version {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
-/* ── API toggle ── */
-
-.glass-api-toggle {
-  padding: 12px 18px;
-  border-radius: 20px;
-  background: var(--bg-glass-strong);
-  border: 1px solid var(--border-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+.footer__credit a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
 }
 
-.api-toggle__row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  user-select: none;
+.footer__credit a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
 }
 
-.api-toggle__row input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-}
+/* ── Keyboard focus ── */
 
-.api-toggle__label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  flex: 1;
-  cursor: pointer;
-}
-
-.api-toggle__pill {
-  width: 36px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
-  position: relative;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
-}
-
-.api-toggle__pill::after {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--text-tertiary);
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-
-.api-toggle__pill[data-on="true"] {
-  background: var(--gold);
-  border-color: var(--gold);
-}
-
-.api-toggle__pill[data-on="true"]::after {
-  transform: translateX(16px);
-  background: var(--bg-primary);
-}
-
-.api-toggle__row:hover .api-toggle__pill {
-  border-color: var(--gold);
-}
-
-.api-toggle__hint {
-  margin: 8px 0 0;
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--text-tertiary);
-}
-
-.api-toggle__hint code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  color: var(--gold);
-  background: var(--gold-soft);
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* ── GitHub auth section ── */
-
-.glass-github-auth {
-  padding: 12px 18px;
-  border-radius: 20px;
-  background: var(--bg-glass-strong);
-  border: 1px solid var(--border-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  text-align: center;
-}
-
-.github-auth__row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.github-auth__avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--border-glass);
-  object-fit: cover;
-}
-
-.github-auth__name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.github-auth__handle {
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.github-auth__signin {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border-radius: 999px;
-  border: 1px solid var(--border-glass-hover);
-  background: var(--bg-glass);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 10px 18px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  backdrop-filter: blur(10px) saturate(180%);
-}
-
-.github-auth__signin:hover {
-  background: var(--bg-glass-strong);
-  border-color: var(--border-glass-hover);
-  color: var(--text-primary);
-  transform: translateY(-1px);
-}
-
-.github-auth__signin:disabled {
-  opacity: 0.5;
-  cursor: default;
-  transform: none;
-}
-
-.github-auth__signout {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 2px 8px;
-  transition: all 0.15s ease;
-}
-
-.github-auth__signout:hover {
-  color: var(--text-primary);
-  background: var(--bg-glass);
-}
-
-.github-auth__hint {
-  margin: 8px 0 0;
-  font-size: 10.5px;
-  line-height: 1.4;
-  color: var(--text-tertiary);
-}
-
-/* ── Global focus styles ── */
-
-input:focus,
-textarea:focus,
-button:focus-visible {
-  outline: 2px solid var(--gold);
+:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-color: var(--gold);
 }
 
-/* ── Responsive ── */
+/* ── Accessibility answers ── */
 
-@media (max-width: 480px) {
-  body {
-    min-width: 360px;
+/* Reduced motion: no transitions, no blinking caret. The status text still
+   carries the state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
-  .glass-shell {
-    padding: 16px;
+}
+
+/* Increased contrast: stronger hairlines everywhere. */
+@media (prefers-contrast: more) {
+  :root {
+    --border: rgba(185, 201, 196, 0.45);
+    --border-strong: rgba(185, 201, 196, 0.7);
   }
-  .mix-row {
-    gap: 8px;
+
+  body[data-theme="light"] {
+    --border: rgba(35, 33, 32, 0.45);
+    --border-strong: rgba(35, 33, 32, 0.7);
   }
-  .mr-label {
-    width: 96px;
-  }
-  .mr-val {
-    width: 52px;
+}
+
+/* ── Wide panels breathe a little more ── */
+
+@media (min-width: 480px) {
+  .shell {
+    padding: 20px;
   }
 }

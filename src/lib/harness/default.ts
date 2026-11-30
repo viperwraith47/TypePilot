@@ -16,6 +16,7 @@ import {
   waitForChange
 } from "../insertion.ts";
 import type { EditableTarget, Harness, HarnessDeps } from "./types.ts";
+import { moveCaretToCharOffset } from "./caret.ts";
 
 type DefaultMethod = MutationMethod<EditableTarget>;
 
@@ -42,6 +43,8 @@ const DELETE_METHODS: DefaultMethod[] = [
 
 export class DefaultHarness implements Harness {
   readonly id = "default";
+  /** Standard editables support the post-draft review pass (caret repositioning). */
+  readonly supportsInPlaceEditing = true;
   private textMethod?: DefaultMethod;
   private deleteMethod?: DefaultMethod;
   private wrote = false;
@@ -128,6 +131,16 @@ export class DefaultHarness implements Harness {
     }
 
     return deleted;
+  }
+
+  /**
+   * Moves the caret to `offset` (a character index into the verified content),
+   * verified. Resolves false if the surface can't position the caret precisely —
+   * the review pass then skips the span and leaves the text untouched.
+   */
+  async moveCaretTo(offset: number): Promise<boolean> {
+    const target = this.ensureTarget();
+    return moveCaretToCharOffset(target.element, offset);
   }
 }
 

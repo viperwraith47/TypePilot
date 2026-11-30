@@ -10,7 +10,7 @@ export function CTASection() {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full blur-3xl pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%)"
+            "radial-gradient(ellipse, rgba(224,214,138,0.06) 0%, transparent 70%)"
         }}
       />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">

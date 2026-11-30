@@ -25,7 +25,7 @@ export function SectionHeading({
   return (
     <div className={cn(align === "center" ? "text-center" : "text-left", className)}>
       {eyebrow && (
-        <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.25em] uppercase mb-3">
+        <p className="text-[#E0D68A] text-xs font-semibold tracking-[0.25em] uppercase mb-3">
           {eyebrow}
         </p>
       )}

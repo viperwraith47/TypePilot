@@ -32,7 +32,7 @@ export function InstallSteps() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="install" className="py-24 lg:py-32 bg-[#0a0a0a]">
+    <section id="install" className="py-24 lg:py-32 bg-[#0E4749]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Get started"
@@ -55,15 +55,15 @@ export function InstallSteps() {
                       ease: [0.25, 0.1, 0.25, 1]
                     }
               }
-              className="relative bg-[#111] border border-[#1a1a1a] rounded-xl p-6"
+              className="relative bg-[#0E4749] border border-[#2a4a4a] rounded-xl p-6"
             >
               <span
-                className="absolute top-4 right-5 text-[#c9a84c]/25 text-4xl font-bold leading-none"
+                className="absolute top-4 right-5 text-[#E0D68A]/25 text-4xl font-bold leading-none"
                 style={{ fontFamily: "var(--font-playfair-display)" }}
               >
                 {i + 1}
               </span>
-              <s.icon size={24} className="text-[#c9a84c] mb-4" />
+              <s.icon size={24} className="text-[#E0D68A] mb-4" />
               <h3 className="text-base font-semibold text-white mb-2">{s.title}</h3>
               <p className="text-[#a0a0a0] text-xs leading-relaxed">{s.desc}</p>
             </motion.div>

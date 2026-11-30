@@ -101,7 +101,7 @@ const MOVES: { h: string; p: string }[] = [
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
+    <p className="text-[#E0D68A] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
       {children}
     </p>
   );
@@ -144,18 +144,18 @@ export default function Mogged() {
     <MotionConfig reducedMotion="user">
       <motion.div
         aria-hidden
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#c9a84c] origin-left z-50"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#E0D68A] origin-left z-50"
         style={{ scaleX: scrollYProgress }}
       />
 
       <Navbar />
-      <main className="relative bg-black overflow-hidden">
+      <main className="relative bg-[#002626] overflow-hidden">
         {/* Parallax background layers (fixed so they drift behind the article) */}
         <motion.div
           aria-hidden
           className="fixed top-[-120px] left-1/2 -translate-x-1/2 w-[760px] h-[420px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse, rgba(201,168,76,0.10) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(224,214,138,0.10) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowHero })
           }}
         />
@@ -163,7 +163,7 @@ export default function Mogged() {
           aria-hidden
           className="fixed top-1/3 -left-40 w-[560px] h-[560px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(224,214,138,0.05) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowMid })
           }}
         />
@@ -171,7 +171,7 @@ export default function Mogged() {
           aria-hidden
           className="fixed bottom-1/4 -right-40 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(224,214,138,0.05) 0%, transparent 70%)",
             ...(reduce ? {} : { y: glowLow })
           }}
         />
@@ -201,7 +201,7 @@ export default function Mogged() {
               A cease-and-desist isn’t the death of TypePilot.
               <br/>
               <br className="hidden sm:block" />
-              <span className="text-[#c9a84c]"> It’s our fucking birth certificate.</span> 💯🖕
+              <span className="text-[#E0D68A]"> It’s our fucking birth certificate.</span> 💯🖕
             </h1>
             <div className="max-w-2xl mx-auto mb-10 space-y-4">
               <p className="text-[#c0c0c0] text-lg leading-relaxed">
@@ -231,7 +231,7 @@ export default function Mogged() {
                 href={INSTALL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#c9a84c] hover:underline"
+                className="text-[#E0D68A] hover:underline"
               >
                 get the free extension →
               </a>
@@ -240,10 +240,10 @@ export default function Mogged() {
 
           {/* Dictionary block — a citable definition, and the whole thesis in one card */}
           <Reveal className="max-w-2xl mx-auto mt-16" delay={0.1}>
-            <div className="rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-8">
+            <div className="rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-8">
               <p className="text-2xl text-white mb-1" style={{ fontFamily: "var(--font-playfair-display)" }}>
                 mogged <span className="text-[#666] text-lg font-normal">/mɒɡd/</span>{" "}
-                <span className="text-[#c9a84c] text-sm italic font-normal">verb</span>
+                <span className="text-[#E0D68A] text-sm italic font-normal">verb</span>
               </p>
               <p className="text-[#a0a0a0] text-base leading-relaxed">
                 To comprehensively outclass or outshine. <span className="text-[#d8d8d8]">“A free,
@@ -255,7 +255,7 @@ export default function Mogged() {
         </section>
 
         {/* ── The story ────────────────────────────────────────── */}
-        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <Eyebrow>✦ What actually happened</Eyebrow>
@@ -269,9 +269,9 @@ export default function Mogged() {
             <div className="space-y-5">
               {STORY.map((s, i) => (
                 <Reveal key={s.k} delay={i * 0.08}>
-                  <div className="flex gap-5 rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-7">
+                  <div className="flex gap-5 rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-7">
                     <span
-                      className="text-[#c9a84c] text-2xl font-semibold flex-shrink-0"
+                      className="text-[#E0D68A] text-2xl font-semibold flex-shrink-0"
                       style={{ fontFamily: "var(--font-playfair-display)" }}
                     >
                       {s.k}
@@ -288,7 +288,7 @@ export default function Mogged() {
         </section>
 
         {/* ── The scoreboard ───────────────────────────────────── */}
-        <section id="scoreboard" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section id="scoreboard" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <Eyebrow>✦ The mogging, itemized</Eyebrow>
@@ -307,14 +307,14 @@ export default function Mogged() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="overflow-x-auto rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/60 backdrop-blur-sm">
+              <div className="overflow-x-auto rounded-xl border border-[#2a4a4a] bg-[#0E4749]/60 backdrop-blur-sm">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#1a1a1a]">
+                    <tr className="border-b border-[#2a4a4a]">
                       <th scope="col" className="py-4 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#a0a0a0]">
                         Feature
                       </th>
-                      <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#c9a84c]">
+                      <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#E0D68A]">
                         TypePilot v3
                       </th>
                       <th scope="col" className="py-4 px-4 text-sm font-semibold text-[#a0a0a0]">
@@ -324,19 +324,19 @@ export default function Mogged() {
                   </thead>
                   <tbody>
                     {COMPARE.map((row) => (
-                      <tr key={row.feature} className="border-b border-[#1a1a1a] last:border-0">
+                      <tr key={row.feature} className="border-b border-[#2a4a4a] last:border-0">
                         <th scope="row" className="py-4 px-4 text-sm font-medium text-white align-top">
                           {row.feature}
                         </th>
                         <td className="py-4 px-4 text-sm text-[#d8d8d8] align-top">
                           <span className="inline-flex items-start gap-2">
-                            <Check size={16} className="text-[#c9a84c] mt-0.5 flex-shrink-0" aria-hidden />
+                            <Check size={16} className="text-[#E0D68A] mt-0.5 flex-shrink-0" aria-hidden />
                             <span>{row.origin}</span>
                           </span>
                         </td>
                         <td className="py-4 px-4 text-sm text-[#8a8a8a] align-top">
                           <span className="inline-flex items-start gap-2">
-                            <X size={16} className="text-[#6b4a4a] mt-0.5 flex-shrink-0" aria-hidden />
+                            <X size={16} className="text-[#A24936] mt-0.5 flex-shrink-0" aria-hidden />
                             <span>{row.rival}</span>
                           </span>
                         </td>
@@ -356,7 +356,7 @@ export default function Mogged() {
         </section>
 
         {/* ── The "free" tier ──────────────────────────────────── */}
-        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <Eyebrow>✦ About that “free” tier</Eyebrow>
@@ -371,11 +371,11 @@ export default function Mogged() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="rounded-xl border border-[#2a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-8">
+              <div className="rounded-xl border border-[#1a2a2a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-8">
                 <ul className="space-y-3">
                   {FREE_TIER.map((limit) => (
                     <li key={limit} className="flex gap-3 text-sm text-[#a0a0a0] leading-relaxed">
-                      <X size={16} className="text-[#6b4a4a] mt-0.5 flex-shrink-0" aria-hidden />
+                      <X size={16} className="text-[#A24936] mt-0.5 flex-shrink-0" aria-hidden />
                       <span>{limit}</span>
                     </li>
                   ))}
@@ -388,7 +388,7 @@ export default function Mogged() {
                   href={ARCHIVE_PRICING}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm text-[#c9a84c] hover:text-[#e2c97e] transition-colors"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm text-[#E0D68A] hover:text-[#F0EBA0] transition-colors"
                 >
                   See their pricing page — archived Aug 18, 2026
                   <ExternalLink size={14} aria-hidden />
@@ -399,7 +399,7 @@ export default function Mogged() {
         </section>
 
         {/* ── The logos that don't add up ──────────────────────── */}
-        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <Eyebrow>✦ The logos that don’t add up</Eyebrow>
@@ -415,7 +415,7 @@ export default function Mogged() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-8 space-y-5">
+              <div className="rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-8 space-y-5">
                 <p className="text-base text-[#c0c0c0] leading-relaxed">
                   Here’s the thing. This is a product whose own Pro plan sells{" "}
                   <span className="text-white">“Beats version history &amp; writing playback
@@ -435,7 +435,7 @@ export default function Mogged() {
                   href={ARCHIVE_HOME}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#c9a84c] hover:text-[#e2c97e] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-[#E0D68A] hover:text-[#F0EBA0] transition-colors"
                 >
                   See their homepage — archived Aug 18, 2026
                   <ExternalLink size={14} aria-hidden />
@@ -446,7 +446,7 @@ export default function Mogged() {
         </section>
 
         {/* ── The receipts ─────────────────────────────────────── */}
-        <section id="receipts" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section id="receipts" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-5xl mx-auto">
             <Reveal>
               <Eyebrow>✦ The receipts · nothing redacted</Eyebrow>
@@ -465,9 +465,9 @@ export default function Mogged() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* The C&D */}
               <Reveal delay={0.05}>
-                <div className="h-full rounded-xl border border-[#2a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col">
+                <div className="h-full rounded-xl border border-[#1a2a2a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col">
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="text-[#b06a6a]"><Gavel size={22} /></span>
+                    <span className="text-[#A24936]"><Gavel size={22} /></span>
                     <h3 className="text-lg font-semibold text-white">The cease &amp; desist</h3>
                   </div>
                   <p className="text-sm text-[#888] mb-4 leading-relaxed">
@@ -476,7 +476,7 @@ export default function Mogged() {
                   <ul className="space-y-2.5 mb-6 flex-1">
                     {DEMANDS.map((d) => (
                       <li key={d} className="flex gap-2.5 text-sm text-[#a0a0a0] leading-relaxed">
-                        <X size={15} className="text-[#6b4a4a] mt-0.5 flex-shrink-0" aria-hidden />
+                        <X size={15} className="text-[#A24936] mt-0.5 flex-shrink-0" aria-hidden />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -490,9 +490,9 @@ export default function Mogged() {
 
               {/* The response */}
               <Reveal delay={0.12}>
-                <div className="h-full rounded-xl border border-[#1a2a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col">
+                <div className="h-full rounded-xl border border-[#1a2a2a] bg-[#0E4749]/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col">
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="text-[#c9a84c]"><Scale size={22} /></span>
+                    <span className="text-[#E0D68A]"><Scale size={22} /></span>
                     <h3 className="text-lg font-semibold text-white">My response</h3>
                   </div>
                   <p className="text-sm text-[#888] mb-4 leading-relaxed">
@@ -502,7 +502,7 @@ export default function Mogged() {
                   <ul className="space-y-2.5 mb-6 flex-1">
                     {MOVES.map((m) => (
                       <li key={m.h} className="flex gap-2.5 text-sm text-[#a0a0a0] leading-relaxed">
-                        <Check size={15} className="text-[#c9a84c] mt-0.5 flex-shrink-0" aria-hidden />
+                        <Check size={15} className="text-[#E0D68A] mt-0.5 flex-shrink-0" aria-hidden />
                         <span className="text-[#d8d8d8] font-medium">{m.h}</span>
                       </li>
                     ))}
@@ -518,7 +518,7 @@ export default function Mogged() {
         </section>
 
         {/* ── Why it doesn't hold ──────────────────────────────── */}
-        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <Eyebrow>✦ Why the letter doesn’t hold</Eyebrow>
@@ -535,7 +535,7 @@ export default function Mogged() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {MOVES.map((m, i) => (
                 <Reveal key={m.h} delay={i * 0.07}>
-                  <div className="h-full rounded-xl border border-[#1a1a1a] bg-[#0a0a0a]/80 backdrop-blur-sm p-6">
+                  <div className="h-full rounded-xl border border-[#2a4a4a] bg-[#0E4749]/80 backdrop-blur-sm p-6">
                     <h3 className="text-lg font-semibold text-white mb-2">{m.h}</h3>
                     <p className="text-sm text-[#a0a0a0] leading-relaxed">{m.p}</p>
                   </div>
@@ -553,7 +553,7 @@ export default function Mogged() {
         </section>
 
         {/* ── FAQ ──────────────────────────────────────────────── */}
-        <section id="faq" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#1a1a1a]">
+        <section id="faq" className="relative z-10 px-4 sm:px-6 py-24 border-t border-[#2a4a4a]">
           <div className="max-w-3xl mx-auto">
             <Reveal>
               <Eyebrow>✦ Straight answers</Eyebrow>
@@ -565,9 +565,9 @@ export default function Mogged() {
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="border-t border-[#1a1a1a]">
+              <div className="border-t border-[#2a4a4a]">
                 {MOGGED_FAQ.map((item) => (
-                  <div key={item.q} className="py-6 border-b border-[#1a1a1a]">
+                  <div key={item.q} className="py-6 border-b border-[#2a4a4a]">
                     <h3 className="text-base font-semibold text-white mb-2">{item.q}</h3>
                     <p className="text-sm text-[#a0a0a0] leading-relaxed">{item.a}</p>
                   </div>
@@ -578,7 +578,7 @@ export default function Mogged() {
         </section>
 
         {/* ── Final CTA ────────────────────────────────────────── */}
-        <section className="relative z-10 px-4 sm:px-6 py-28 border-t border-[#1a1a1a]">
+        <section className="relative z-10 px-4 sm:px-6 py-28 border-t border-[#2a4a4a]">
           <Reveal className="max-w-3xl mx-auto text-center">
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-white mb-6 leading-tight"
@@ -598,11 +598,11 @@ export default function Mogged() {
             </div>
             <p className="mt-8 text-sm text-[#a0a0a0]">
               Read{" "}
-              <Link href="/v3" className="text-[#c9a84c] hover:underline">
+              <Link href="/v3" className="text-[#E0D68A] hover:underline">
                 what’s new in v3
               </Link>{" "}
               or{" "}
-              <Link href="/" className="text-[#c9a84c] hover:underline">
+              <Link href="/" className="text-[#E0D68A] hover:underline">
                 see what TypePilot does
               </Link>
               .
@@ -613,7 +613,7 @@ export default function Mogged() {
         {/* ── Disclaimer strip (the shield) ────────────────────── */}
         <section className="relative z-10 px-4 sm:px-6 pb-20">
           <div className="max-w-3xl mx-auto">
-            <p className="text-xs text-[#666] leading-relaxed text-center border-t border-[#1a1a1a] pt-8">
+            <p className="text-xs text-[#666] leading-relaxed text-center border-t border-[#2a4a4a] pt-8">
               TypePilot is an independent, open-source project. It is not affiliated with,
               endorsed by, or connected to Dripwriter, LLC or its commercial service. All references
               to “TypePilot” on this page are nominative and factual, used only to identify the

@@ -62,18 +62,6 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "api.typepilot.org" }],
-      "destination": "https://typepilot.org/api",
-      "statusCode": 301
-    },
-    {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "ai.typepilot.org" }],
-      "destination": "https://typepilot.org/ai",
-      "statusCode": 301
-    },
-    {
-      "source": "/(.*)",
       "has": [{ "type": "host", "value": "support.typepilot.org" }],
       "destination": "https://github.com/viperwraith47/typepilot/issues/new",
       "statusCode": 301

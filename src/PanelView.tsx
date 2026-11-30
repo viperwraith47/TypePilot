@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import {
-  API_MODE_STORAGE_KEY,
   DEFAULT_SETTINGS,
   type TypePilotMessage,
   type TypePilotResponse,
@@ -10,12 +9,7 @@ import {
   type TypingStatus
 } from "./types";
 import { VERSION_TAG } from "~/lib/version";
-import {
-  signInWithGitHub,
-  signOutOfGitHub,
-  getStoredUser,
-} from "~/lib/github-oauth";
-import type { GithubUser } from "./types";
+import type { EditGranularity, EditMode } from "~/lib/editing";
 
 type StatusState = "idle" | "running" | "error" | "done";
 
@@ -25,10 +19,9 @@ function stateForStatus(status: TypingStatus, settled: StatusState): StatusState
 }
 
 const TITLE = "TypePilot";
-const THEME_KEY = "typepilotTheme";
 const STORAGE_KEY = "typepilotSettings";
 
-type SettingsTab = "speed" | "breaks" | "mistakes";
+type SettingsTab = "speed" | "breaks" | "mistakes" | "editing";
 
 function MixRow({ id, label, unit, min, max, step = 1, value, onChange }: {
   id: string; label: string; unit: string;
@@ -37,8 +30,9 @@ function MixRow({ id, label, unit, min, max, step = 1, value, onChange }: {
 }) {
   return (
     <div className="mix-row">
-      <span className="mr-label">{label}</span>
-      <div className="mr-track-wrap">
+      {/* A real label element gives the slider its accessible name. */}
+      <label className="mix-row__name" htmlFor={id}>{label}</label>
+      <div className="mix-row__track">
         <input
           type="range" min={min} max={max} step={step} value={value}
           onChange={e => {
@@ -56,7 +50,74 @@ function MixRow({ id, label, unit, min, max, step = 1, value, onChange }: {
           id={id}
         />
       </div>
-      <span className="mr-val"><span>{value}</span><em>{unit}</em></span>
+      <span className="mix-row__value"><span>{value}</span><em>{unit}</em></span>
+    </div>
+  );
+}
+
+/** A labeled on/off switch for boolean knobs. */
+function ToggleRow({
+  id,
+  label,
+  value,
+  onChange
+}: {
+  id: string;
+  label: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <div className="field-row">
+      <label className="field-row__label" htmlFor={id}>{label}</label>
+      <div className="field-row__control">
+        <button
+          id={id}
+          type="button"
+          className={`switch ${value ? "switch--on" : ""}`}
+          role="switch"
+          aria-checked={value}
+          aria-label={label}
+          onClick={() => onChange(!value)}
+        >
+          <span className="switch__knob" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** A labeled inline radio group for single-choice knobs. */
+function RadioGroup({
+  id,
+  label,
+  value,
+  options,
+  onChange
+}: {
+  id: string;
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="field-row">
+      <span className="field-row__label">{label}</span>
+      <div className="radio-group" role="radiogroup" aria-label={label}>
+        {options.map((option) => (
+          <label key={option.value} className="radio-option">
+            <input
+              type="radio"
+              name={id}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+            />
+            <span className="radio-option__label">{option.label}</span>
+          </label>
+        ))}
+      </div>
     </div>
   );
 }
@@ -68,17 +129,20 @@ export default function PanelView() {
   );
   const [statusState, setStatusState] = useState<StatusState>("idle");
   const [resumable, setResumable] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const loaded = useRef(false);
-  const themeLoaded = useRef(false);
-  const [apiMode, setApiMode] = useState<boolean>(false);
-  const apiModeLoaded = useRef(false);
   const [activeTab, setActiveTab] = useState<SettingsTab>("speed");
   const [textExpanded, setTextExpanded] = useState(true);
 
-  // ---- Optional GitHub OAuth sign-in ----
-  const [githubUser, setGithubUser] = useState<GithubUser | null>(null);
-  const [githubLoading, setGithubLoading] = useState(false);
+  /* Appearance follows the system preference — no in-app theme switch. */
+  useLayoutEffect(() => {
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      document.body.dataset.theme = query.matches ? "dark" : "light";
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -113,38 +177,6 @@ export default function PanelView() {
     if (!loaded.current) return;
     void chrome.storage.local.set({ [STORAGE_KEY]: settings });
   }, [settings]);
-
-  useEffect(() => {
-    chrome.storage.local.get({ [THEME_KEY]: "dark" }).then(r => {
-      setTheme((r[THEME_KEY] as "dark" | "light") || "dark");
-      themeLoaded.current = true;
-    });
-  }, []);
-
-  useEffect(() => {
-    document.body.dataset.theme = theme;
-    if (!themeLoaded.current) return;
-    void chrome.storage.local.set({ [THEME_KEY]: theme });
-  }, [theme]);
-
-  useEffect(() => {
-    chrome.storage.local.get({ [API_MODE_STORAGE_KEY]: false }).then(r => {
-      setApiMode(Boolean(r[API_MODE_STORAGE_KEY]));
-      apiModeLoaded.current = true;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!apiModeLoaded.current) return;
-    void chrome.storage.local.set({ [API_MODE_STORAGE_KEY]: apiMode });
-  }, [apiMode]);
-
-  // Load GitHub sign-in state on mount (read-only; never blocks core features).
-  useEffect(() => {
-    void getStoredUser().then((user) => {
-      setGithubUser(user);
-    });
-  }, []);
 
   const sendToActiveTab = useCallback(
     async (
@@ -268,32 +300,6 @@ export default function PanelView() {
     setStatusState(stateForStatus(response.status, "done"));
   }, [sendToActiveTab]);
 
-  // ---- GitHub OAuth sign-in / sign-out (optional feature) ----
-
-  const onGithubSignIn = useCallback(async () => {
-    setGithubLoading(true);
-    try {
-      const result = await signInWithGitHub();
-      if (result) {
-        setGithubUser(result.user);
-        setStatusDetail(`Signed in as ${result.user.login}`);
-        setStatusState("idle");
-      }
-    } catch (err) {
-      setStatusDetail(
-        err instanceof Error ? err.message : "GitHub sign-in failed."
-      );
-      setStatusState("error");
-    } finally {
-      setGithubLoading(false);
-    }
-  }, []);
-
-  const onGithubSignOut = useCallback(async () => {
-    await signOutOfGitHub();
-    setGithubUser(null);
-  }, []);
-
   const update = <K extends keyof TypePilotSettings>(key: K, value: TypePilotSettings[K]) => {
     setSettings((prev) => ({ ...prev, [key]: value }));
   };
@@ -301,50 +307,61 @@ export default function PanelView() {
   const tabs: { id: SettingsTab; label: string }[] = [
     { id: "speed", label: "Speed" },
     { id: "breaks", label: "Breaks" },
-    { id: "mistakes", label: "Mistakes" }
+    { id: "mistakes", label: "Mistakes" },
+    { id: "editing", label: "Editing" }
   ];
 
   return (
-    <main className="glass-shell">
+    <main className="shell">
       {/* Header */}
-      <header className="glass-header">
-        <div className="glass-header__left">
-          <h1 className="glass-title">{TITLE}</h1>
-          <p className="glass-subtitle">Human-like typing engine</p>
-        </div>
-        <button
-          type="button"
-          className="glass-theme-toggle"
-          onClick={() => setTheme(t => t === "dark" ? "light" : "dark")}
-          aria-label="Toggle theme"
-        >
-          {theme === "dark" ? "☀️" : "🌙"}
-        </button>
+      <header className="header">
+        <h1 className="header__title">{TITLE}</h1>
+        <p className="header__subtitle">Human-like typing engine</p>
       </header>
 
-      {/* Status bar */}
+      {/* Status: one surface for feedback; the caret is color + shape,
+          the text carries the state on its own. */}
       <div
-        className={`glass-status ${statusState === "error" ? "error" : ""} ${statusState === "running" ? "running" : ""}`}
+        className={`status status--${statusState}`}
+        role="status"
         aria-live="polite"
       >
-        {statusDetail}
+        <span className="status__caret" aria-hidden="true" />
+        <span className="status__text">{statusDetail}</span>
       </div>
 
       {/* Main form */}
-      <form className="glass-form" onSubmit={onStart}>
+      <form className="form" onSubmit={onStart}>
         {/* Text input — collapsible */}
-        <section className={`glass-card glass-card--text ${textExpanded ? "expanded" : "collapsed"}`}>
+        <section
+          className={`card text-card ${textExpanded ? "text-card--open" : "text-card--collapsed"}`}
+        >
           <button
             type="button"
-            className="glass-card__header text-card__toggle"
+            className="text-card__toggle"
             onClick={() => setTextExpanded(!textExpanded)}
             aria-expanded={textExpanded}
-            aria-label={textExpanded ? "Collapse text input" : "Expand text input"}
+            aria-controls="text-card-body"
           >
             <span className="text-card__label">Text to type</span>
-            <span className={`text-card__chevron ${textExpanded ? "open" : ""}`}>▼</span>
+            <svg
+              className={`chevron ${textExpanded ? "chevron--open" : ""}`}
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
-          <div className={`text-card__body ${textExpanded ? "open" : ""}`}>
+          <div className="text-card__body" id="text-card-body">
             <textarea
               id="text"
               placeholder="Paste the text you want typed into any text box..."
@@ -354,21 +371,22 @@ export default function PanelView() {
           </div>
         </section>
 
-        {/* Settings tabs */}
-        <section className="glass-card glass-card--settings">
-          <nav className="glass-tabs">
+        {/* Settings: segmented control */}
+        <section className="card settings-card">
+          <nav className="segment" aria-label="Typing settings">
             {tabs.map(({ id, label }) => (
               <button
                 key={id}
                 type="button"
-                className={`glass-tab ${activeTab === id ? "active" : ""}`}
+                className="segment__option"
+                aria-pressed={activeTab === id}
                 onClick={() => setActiveTab(id)}
               >
                 {label}
               </button>
             ))}
           </nav>
-          <div className="glass-tab-content">
+          <div className="settings-body">
             {activeTab === "speed" && (
               <>
                 <MixRow id="wpm" label="Typing speed" unit="wpm" min={20} max={150}
@@ -397,18 +415,69 @@ export default function PanelView() {
                   value={settings.detourRate} onChange={v => update("detourRate", v)} />
               </>
             )}
+            {activeTab === "editing" && (
+              <>
+                <ToggleRow
+                  id="reviewPass"
+                  label="Review pass"
+                  value={settings.reviewPass}
+                  onChange={v => update("reviewPass", v)}
+                />
+                <MixRow
+                  id="ed"
+                  label="Edit density"
+                  unit="%"
+                  min={0}
+                  max={100}
+                  value={settings.editDensity}
+                  onChange={v => update("editDensity", v)}
+                />
+                <RadioGroup
+                  id="editGranularity"
+                  label="Edit granularity"
+                  value={settings.editGranularity}
+                  options={[
+                    { value: "word", label: "Word" },
+                    { value: "phrase", label: "Phrase" },
+                    { value: "line", label: "Line" }
+                  ]}
+                  onChange={v => update("editGranularity", v as EditGranularity)}
+                />
+                <RadioGroup
+                  id="editMode"
+                  label="Edit mode"
+                  value={settings.editMode}
+                  options={[
+                    { value: "delete-and-retype", label: "Delete & retype" },
+                    { value: "local-retype", label: "Local retype" }
+                  ]}
+                  onChange={v => update("editMode", v as EditMode)}
+                />
+              </>
+            )}
           </div>
         </section>
 
-        {/* Actions */}
-        <div className="glass-actions">
-          <button type="submit" className="glass-button glass-button--primary">
-            Start
-          </button>
+        {/* Actions: Start while idle, Stop while running — the likely
+            action always gets the strong style. */}
+        <div className="actions">
+          {statusState === "running" ? (
+            <button
+              type="button"
+              className="btn btn--stop"
+              onClick={() => void onStop()}
+            >
+              Stop
+            </button>
+          ) : (
+            <button type="submit" className="btn btn--primary">
+              Start
+            </button>
+          )}
           {resumable && statusState !== "running" && (
             <button
               type="button"
-              className="glass-button"
+              className="btn"
               onClick={() => void onResume()}
             >
               Resume
@@ -416,88 +485,28 @@ export default function PanelView() {
           )}
           <button
             type="button"
-            className="glass-button"
+            className="btn"
             onClick={() => void onDiagnostics()}
           >
             Run Test
           </button>
-          {statusState === "running" && (
-            <button
-              type="button"
-              className="glass-button glass-button--secondary"
-              onClick={() => void onStop()}
-            >
-              Stop
-            </button>
-          )}
         </div>
       </form>
 
-      {/* Footer */}
-      <footer className="glass-footer">
-        <span className="footer-brand">TypePilot</span>
-        <span className="footer-version">{VERSION_TAG}</span>
-      </footer>
-
-      {/* API toggle */}
-      <div className="glass-api-toggle">
-        <div className="api-toggle__row">
-          <input
-            type="checkbox"
-            id="api-toggle"
-            checked={apiMode}
-            onChange={(e) => setApiMode(e.target.checked)}
-          />
-          <label className="api-toggle__label" htmlFor="api-toggle">
-            Enable API mode
-          </label>
-          <span
-            className="api-toggle__pill"
-            aria-hidden
-            data-on={apiMode}
-          />
-        </div>
-        <p className="api-toggle__hint">
-          Exposes <code>window._typepilot</code> on the active page. Active immediately — no reload needed.
-        </p>
-      </div>
-
-      {/* Optional GitHub sign-in */}
-      <div className="glass-github-auth">
-        {githubUser ? (
-          <div className="github-auth__row">
-            <img
-              className="github-auth__avatar"
-              src={githubUser.avatar_url}
-              alt={githubUser.login}
-              loading="lazy"
-            />
-            <span className="github-auth__name">{githubUser.name ?? githubUser.login}</span>
-            <span className="github-auth__handle">@{githubUser.login}</span>
-            <button
-              type="button"
-              className="github-auth__signout"
-              onClick={() => void onGithubSignOut()}
-              aria-label="Sign out of GitHub"
-            >
-              Sign out
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="github-auth__signin"
-            onClick={() => void onGithubSignIn()}
-            disabled={githubLoading}
-            aria-label="Sign in with GitHub"
+      {/* Footer: version + credit, one quiet line */}
+      <footer className="footer">
+        <span className="footer__version">{VERSION_TAG}</span>
+        <span className="footer__credit">
+          Made by{" "}
+          <a
+            href="https://github.com/viperwraith47"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {githubLoading ? "Signing in…" : "Sign in with GitHub"}
-          </button>
-        )}
-        <p className="github-auth__hint">
-          Optional authentication — TypePilot works fully without signing in.
-        </p>
-      </div>
+            ViperWaith_47
+          </a>
+        </span>
+      </footer>
     </main>
   );
 }

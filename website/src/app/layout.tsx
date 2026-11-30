@@ -127,7 +127,7 @@ const jsonLd = {
           name: "Does TypePilot work with AI like Claude?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. With API mode enabled, TypePilot exposes a window._typepilot API on any site you're typing into — Google Docs, Canvas, and beyond — so an AI agent such as Claude can drive the typing engine. See the setup guide at https://typepilot.org/ai."
+            text: "Yes — an AI agent such as Claude can drive TypePilot by pasting text into the extension sidebar and pressing Start. TypePilot then types the text into Google Docs, Canvas, Packback, and any text box on any website with natural cadence. TypePilot no longer exposes an in-page console API; the browser sidebar is the only controller."
           }
         },
         {

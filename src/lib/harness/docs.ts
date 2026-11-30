@@ -137,6 +137,12 @@ export const DIAGNOSTIC_METHODS: DiagnosticMethod[] = [
 
 export class DocsHarness implements Harness {
   readonly id = "docs";
+  /**
+   * Google Docs renders to <canvas> and exposes no readable, selectable caret
+   * offset, so mid-document backspace-and-retype is not supported here. The
+   * review pass is skipped on Docs (typos/detours/breaks still run as usual).
+   */
+  readonly supportsInPlaceEditing = false;
 
   /** Insertion method Docs has been observed to accept for text THIS session. */
   private textMethod?: DocsMethod;
@@ -283,6 +289,16 @@ export class DocsHarness implements Harness {
     }
 
     return deleted;
+  }
+
+  /**
+   * No-op on Google Docs: the canvas renderer exposes no verifiable caret
+   * offset, so in-place repositioning is impossible. The review pass never calls
+   * this (it is gated by `supportsInPlaceEditing`); the method exists only to
+   * satisfy the Harness interface.
+   */
+  async moveCaretTo(_offset: number): Promise<boolean> {
+    return false;
   }
 
   private requireTarget(lostMessage: string): EditableTarget {

@@ -52,17 +52,17 @@ export default function PrivacyPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-black">
+      <main id="main-content" className="min-h-screen bg-[#002626]">
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-3xl pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%)"
+              "radial-gradient(ellipse, rgba(224,214,138,0.06) 0%, transparent 70%)"
           }}
         />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-40 pb-24">
-          <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
+          <p className="text-[#E0D68A] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
             ✦ Legal
           </p>
 
@@ -84,11 +84,11 @@ export default function PrivacyPage() {
             traffic patterns — see "Website Analytics" below.
           </p>
 
-          <div className="border-t border-[#1a1a1a]">
+          <div className="border-t border-[#2a4a4a]">
             {sections.map((s) => (
               <div
                 key={s.heading}
-                className="py-8 border-b border-[#1a1a1a] grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4"
+                className="py-8 border-b border-[#2a4a4a] grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4"
               >
                 <h2 className="text-sm font-semibold text-white">{s.heading}</h2>
                 <p className="text-sm text-[#a0a0a0] leading-relaxed">{s.body}</p>
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
               href="https://github.com/viperwraith47/typepilot/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#c9a84c] hover:underline"
+              className="text-[#E0D68A] hover:underline"
             >
               Open an issue on GitHub
             </a>

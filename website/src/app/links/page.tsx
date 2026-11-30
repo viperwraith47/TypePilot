@@ -39,16 +39,6 @@ const groups = [
     label: "Developers",
     links: [
       {
-        subdomain: "api.typepilot.org",
-        destination: "typepilot.org/api — window._typepilot API docs",
-        href: "https://api.typepilot.org"
-      },
-      {
-        subdomain: "ai.typepilot.org",
-        destination: "typepilot.org/ai — AI integration guide",
-        href: "https://ai.typepilot.org"
-      },
-      {
         subdomain: "gh.typepilot.org",
         destination: "github.com/viperwraith47/typepilot",
         href: "https://gh.typepilot.org"
@@ -86,17 +76,17 @@ export default function LinksPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-black">
+      <main id="main-content" className="min-h-screen bg-[#002626]">
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-3xl pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%)"
+              "radial-gradient(ellipse, rgba(224,214,138,0.06) 0%, transparent 70%)"
           }}
         />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-40 pb-24">
-          <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
+          <p className="text-[#E0D68A] text-xs font-semibold tracking-[0.3em] uppercase mb-6">
             ✦ Directory
           </p>
 
@@ -114,19 +104,19 @@ export default function LinksPage() {
           <div className="space-y-12">
             {groups.map((group) => (
               <div key={group.label}>
-                <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#c9a84c] mb-4">
+                <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#E0D68A] mb-4">
                   {group.label}
                 </p>
-                <div className="border-t border-[#1a1a1a]">
+                <div className="border-t border-[#2a4a4a]">
                   {group.links.map((link) => (
                     <a
                       key={link.subdomain}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-5 border-b border-[#1a1a1a] group hover:bg-[#0a0a0a] transition-colors -mx-4 px-4 sm:-mx-6 sm:px-6"
+                      className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-5 border-b border-[#2a4a4a] group hover:bg-[#0E4749] transition-colors -mx-4 px-4 sm:-mx-6 sm:px-6"
                     >
-                      <span className="text-sm font-medium text-white group-hover:text-[#c9a84c] transition-colors shrink-0 font-mono">
+                      <span className="text-sm font-medium text-white group-hover:text-[#E0D68A] transition-colors shrink-0 font-mono">
                         {link.subdomain}
                       </span>
                       <span className="text-sm text-[#555] shrink-0 hidden sm:block">→</span>

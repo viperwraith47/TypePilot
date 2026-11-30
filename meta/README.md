@@ -12,14 +12,6 @@ The official privacy policy for TypePilot. Details our data handling practices:
 - Local storage only
 - Extension permissions and limitations
 
-### 🔌 [api/](./api/)
-Documentation for the TypePilot Console API — a scriptable JavaScript interface for controlling the typing engine programmatically.
-- **[README.md](./api/README.md)** — API overview and minimum example
-- **[reference.md](./api/reference.md)** — Complete API reference with all available methods and properties
-- **[example_prompt.md](./api/example_prompt.md)** — Example prompts and use cases
-
-**Use case:** Developers and AI agents can control typing from the page's DevTools console or external scripts.
-
 ### 🌐 [chrome/](./chrome/)
 Chrome Web Store submission materials:
 - `DESCRIPTION.txt` — Store listing description

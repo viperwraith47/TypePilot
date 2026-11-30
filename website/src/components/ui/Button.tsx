@@ -17,11 +17,11 @@ interface ButtonProps {
 
 const variants = {
   primary:
-    "bg-[#c9a84c] text-black font-semibold hover:bg-[#d4b65e] hover:shadow-[0_0_24px_rgba(201,168,76,0.4)] active:scale-[0.98]",
+    "bg-[#E0D68A] text-black font-semibold hover:bg-[#E8E1A8] hover:shadow-[0_0_24px_rgba(224,214,138,0.4)] active:scale-[0.98]",
   outline:
-    "border border-[#c9a84c] text-[#c9a84c] hover:bg-[rgba(201,168,76,0.08)] hover:shadow-[0_0_16px_rgba(201,168,76,0.2)] active:scale-[0.98]",
+    "border border-[#E0D68A] text-[#E0D68A] hover:bg-[rgba(224,214,138,0.08)] hover:shadow-[0_0_16px_rgba(224,214,138,0.2)] active:scale-[0.98]",
   ghost:
-    "text-[#a0a0a0] hover:text-white hover:bg-[#1a1a1a] active:scale-[0.98]"
+    "text-[#a0a0a0] hover:text-white hover:bg-[#2a4a4a] active:scale-[0.98]"
 };
 
 const sizes = {

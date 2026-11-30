@@ -33,6 +33,13 @@ export interface HarnessDeps {
 
 export interface Harness {
   readonly id: string;
+  /**
+   * Whether the surface supports moving the caret to an arbitrary character
+   * offset within already-typed text — the capability the post-draft review pass
+   * needs to backspace-and-retype spans in the middle of a document. Google Docs
+   * (canvas renderer) does not; standard editables do via the selection API.
+   */
+  readonly supportsInPlaceEditing: boolean;
   /** Focus and return the editable target; throws a user-facing Error if lost. */
   ensureTarget(): EditableTarget;
   /** True when an editable target currently exists in this frame. */
@@ -50,4 +57,11 @@ export interface Harness {
    * typo/detour characters exist and needs the real number to stay in sync.
    */
   delete(count: number): Promise<number>;
+  /**
+   * Move the caret to `offset` (a character index into the verified content),
+   * verified, and resolve true only if it actually landed there. Returns false
+   * — never corrupts the document — when the surface can't position the caret at
+   * that offset, so the caller can skip an edit and leave the text intact.
+   */
+  moveCaretTo(offset: number): Promise<boolean>;
 }

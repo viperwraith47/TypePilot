@@ -21,7 +21,6 @@ Every detail of the typing rhythm is configurable:
 - **False Starts:** At a configurable rate (0–20%), the extension will begin typing a word, stop, delete it, and continue — the kind of micro-correction that happens naturally when writing.
 - **Natural Breaks:** Every 15 to 180 seconds (configurable), the extension pauses for a short rest — 3 to 25 seconds — mimicking the natural pauses a writer takes to think, re-read, or rest their hands.
 - **Diagnostics Mode:** Before a long typing session, run the built-in diagnostics to verify the extension can reach your document's active input area.
-- **Enable API Mode:** For developers and AI assistants, an optional JavaScript API (window._typepilot) lets external scripts start, stop, and control typing programmatically. Disabled by default; toggle on in the sidebar when needed.
 
 
 **WHO IT'S FOR**
@@ -30,29 +29,6 @@ Every detail of the typing rhythm is configurable:
 - **Students and researchers:** Writers who draft content in one tool and need it entered into Google Docs, a Canvas assignment, or a discussion editor like Packback with natural timing.
 - **Content creators:** Writers who work across multiple platforms and tools, consolidating their writing into Google Docs and any other web editor.
 - **Professionals with RSI:** Anyone managing repetitive strain who needs to minimize keystrokes during a writing session.
-- **Developers and AI automation builders:** Build pipelines where an AI agent — Claude, ChatGPT, Gemini, or a custom script — drafts content and TypePilot types it into Google Docs, Canvas, or any text box via the `window._typepilot` JavaScript API. Full programmatic control over speed, typo simulation, false starts, and breaks, so the output looks genuinely human-written.
-
-
-**AI INTEGRATION**
-
-When API Mode is enabled in the sidebar, the extension exposes a `window._typepilot` object in the browser console. AI agents and automation scripts can use it to control typing without any human interaction.
-
-Available methods:
-
-- `_typepilot.start()` — begins a typing run using the current config; resolves when the full text has been typed
-- `_typepilot.stop()` — cancels the active run immediately
-- `_typepilot.status()` — returns the current run state and progress detail
-- `_typepilot.test()` — runs the built-in diagnostic check
-
-Set text and options before calling `start()`:
-
-```js
-_typepilot.config.text = "Your content here";
-_typepilot.config.wpm = 80;
-```
-
-Full API reference: [api.typepilot.org](https://api.typepilot.org)
-Step-by-step AI setup guide: [typepilot.org/ai](https://typepilot.org/ai)
 
 
 **SETTINGS**
@@ -105,15 +81,6 @@ A false start is when a typist begins a word, deletes it, and continues. At your
 _Does TypePilot require a Firefox account or any login?_
 No. The add-on requires no account, login, or registration. Install and use immediately.
 
-_What is Enable API Mode?_
-Enable API Mode is an optional toggle for developers and AI agents. When enabled, the extension exposes a `window._typepilot` object in the browser console that lets external scripts start, stop, and control the typing session programmatically. It is disabled by default and has no effect on normal use.
-
-_Can AI agents like Claude or ChatGPT control TypePilot?_
-Yes. When API Mode is enabled, any AI agent or tool that can execute JavaScript in the browser — including Claude, ChatGPT, Gemini, and custom automation scripts — can call `window._typepilot.start()`, `stop()`, `status()`, and `test()` to drive the typing session. See [typepilot.org/ai](https://typepilot.org/ai) for a step-by-step setup guide.
-
-_Where is the API documentation?_
-Full API reference documentation is available at [api.typepilot.org](https://api.typepilot.org). It covers every property and method on `window._typepilot`, including config fields, error handling patterns, and behavioral details.
-
 _Is TypePilot free?_
 Yes, for personal and noncommercial use. Commercial use requires a separate license. See the TypePilot license for details.
 
@@ -121,7 +88,7 @@ Yes, for personal and noncommercial use. Commercial use requires a separate lice
 **PERMISSIONS EXPLAINED**
 
 - **Storage:** Saves your settings (speed, variance, typo rate, break timing) and theme preference locally on your device. Nothing is synced or transmitted externally.
-- **Scripting:** Required to register the optional API bridge in the page's main JavaScript world, which exposes the window._typepilot interface so developers and AI assistants can drive typing programmatically. The bridge is bundled with the extension, activates only on the page you're working in, and makes no external network requests.
+- **Scripting:** Required by the Plasmo framework to inject the content script that drives typing into the page you're viewing — a Google Doc, a Canvas assignment, the Packback editor, or any text box. The script is bundled with the extension, activates only on the page you're actively working in, and makes no external network requests.
 - **Access to all sites:** Required to inject the typing script into whatever page you're working on, because the text box you type into can live on any website — a Google Doc, a Canvas assignment, an embedded editor such as Packback (which loads inside a cross-origin iframe), or any standard textarea or contenteditable field. The script only dispatches keystrokes into the field you've clicked into on the page you're actively viewing. The extension never reads, stores, or transmits page content or browsing history, and makes no external network requests.
 
 

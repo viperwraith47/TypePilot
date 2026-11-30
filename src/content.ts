@@ -7,13 +7,6 @@ export const config: PlasmoCSConfig = {
 };
 
 import {
-  API_MODE_STORAGE_KEY,
-  BRIDGE_CONTROL_SOURCE,
-  BRIDGE_REQUEST_SOURCE,
-  BRIDGE_RESPONSE_SOURCE,
-  type BridgeControl,
-  type BridgeRequest,
-  type BridgeResponse,
   type TypePilotMessage,
   type TypePilotResponse,
   DEFAULT_SETTINGS,
@@ -21,13 +14,19 @@ import {
   type FrameMessage,
   type TypingStatus
 } from "./types";
-import { VERSION } from "~/lib/version";
 import { isResumeTextCompatible, normalizeResumeText, settingsForResume } from "~/lib/resume";
 import { selectHarness } from "~/lib/harness/registry";
 import { readEditableContent } from "~/lib/harness/default";
 import { DIAGNOSTIC_METHODS } from "~/lib/harness/docs";
 import type { Harness } from "~/lib/harness/types";
 import { readWordContent } from "~/lib/harness/word";
+import {
+  planReviewEdits,
+  wordRuns,
+  normalizeReviewSettings,
+  type EditSpan,
+  type ReviewPassSettings
+} from "~/lib/editing";
 
 interface RunState {
   cancelled: boolean;
@@ -219,9 +218,8 @@ function startDrip(
 }
 
 /**
- * Continues a stopped run from its saved position. Deliberately side panel-only: the
- * console bridge's public contract (start/stop/test/status) is unchanged, and
- * an API consumer that wants the rest typed can simply call start() again.
+ * Continues a stopped run from its saved position. Side-panel-only: a caller
+ * that wants the rest typed can simply press Start again to begin a fresh run.
  */
 function resumeDrip(
   payload: ({ text: string } & Partial<TypePilotSettings>) | undefined
@@ -479,6 +477,18 @@ async function runTypePilot(
     }
 
     if (!run.cancelled && activeRun === run) {
+      // Post-draft review pass: re-read and re-type selected spans so longer
+      // pastes sound like a person editing their work. Auditable — the final
+      // text never changes (see simulateReviewPass in lib/editing.ts). Skipped
+      // on editors that can't reposition the caret (Google Docs) or when off.
+      if (shouldRunReviewPass(settings, harness)) {
+        await runReviewPass(run, harness, text, settings);
+        if (run.cancelled || activeRun !== run) {
+          await finalizeHaltedRun(run, settings, resume, harnessId, haltPoint);
+          return;
+        }
+      }
+
       activeRun = null;
       releaseWakeLock();
       // Completion means nothing is left to continue — drop any stale point.
@@ -721,6 +731,7 @@ function normalizeSettings(settings: TypePilotSettings): TypePilotSettings {
   const merged = { ...DEFAULT_SETTINGS, ...settings };
   const breakMinSeconds = clamp(Math.round(merged.breakMinSeconds), 3, 60);
   const breakMaxSeconds = clamp(Math.round(merged.breakMaxSeconds), breakMinSeconds, 90);
+  const review = normalizeReviewSettings(merged);
 
   return {
     text: merged.text,
@@ -731,7 +742,11 @@ function normalizeSettings(settings: TypePilotSettings): TypePilotSettings {
     breakFrequencySeconds: clamp(Math.round(merged.breakFrequencySeconds), 10, 600),
     breakFrequencyVariance: clamp(Math.round(merged.breakFrequencyVariance), 0, 100),
     breakMinSeconds,
-    breakMaxSeconds
+    breakMaxSeconds,
+    reviewPass: review.enabled,
+    editDensity: review.density,
+    editGranularity: review.granularity,
+    editMode: review.mode
   };
 }
 
@@ -866,6 +881,151 @@ async function typeLiteral(
   }
 }
 
+/**
+ * True when the post-draft review pass should run: enabled, non-trivial density,
+ * and the active editor can reposition its caret mid-document.
+ */
+function shouldRunReviewPass(settings: TypePilotSettings, harness: Harness): boolean {
+  return (
+    settings.reviewPass &&
+    settings.editDensity > 0 &&
+    harness.supportsInPlaceEditing
+  );
+}
+
+/**
+ * Post-draft review: re-reads the just-typed text and re-types selected spans
+ * (backspace + retype of the SAME characters). The plan is deterministic from
+ * the input text (see planReviewEdits); only the "thinking" pauses vary.
+ *
+ * Safety model: each edit verifies its caret position (moveCaretTo) and its
+ * deletions before retyping anything. If the editor can't position the caret
+ * precisely, that span is skipped — the text is never corrupted, only left
+ * untouched. If retyping is interrupted (Stop / a rejected insert), the run
+ * fails honestly exactly like a mid-typing failure, and Resume's prefix
+ * verification forces a clean restart rather than trusting a half-edited doc.
+ */
+async function runReviewPass(
+  run: RunState,
+  harness: Harness,
+  text: string,
+  settings: TypePilotSettings
+) {
+  if (!shouldRunReviewPass(settings, harness)) {
+    return;
+  }
+
+  const plan: ReviewPassSettings = {
+    enabled: settings.reviewPass,
+    density: settings.editDensity,
+    granularity: settings.editGranularity,
+    mode: settings.editMode
+  };
+
+  const spans = planReviewEdits(text, plan, Math.random);
+  if (!spans.length) {
+    return;
+  }
+
+  setStatus(true, "Reviewing your draft…");
+
+  for (const span of spans) {
+    if (run.cancelled || activeRun !== run) {
+      return;
+    }
+
+    await wait(run, span.thinkMs, false);
+
+    if (run.cancelled || activeRun !== run) {
+      return;
+    }
+
+    await realizeEdit(run, harness, span, settings);
+  }
+
+  if (run.cancelled || activeRun !== run) {
+    return;
+  }
+
+  // Hand the caret back to the end so the next keystroke appends where expected.
+  void harness.moveCaretTo(text.length).catch(() => {});
+}
+
+/**
+ * Realizes one planned edit. `span.text` equals `text.slice(start, end)`, so
+ * retyping exactly the characters the harness reports deleted always restores
+ * the original text byte-for-byte.
+ */
+async function realizeEdit(
+  run: RunState,
+  harness: Harness,
+  span: EditSpan,
+  settings: TypePilotSettings
+) {
+  if (settings.editMode === "delete-and-retype") {
+    // Position at the END of the span so a backspace removes exactly the span.
+    if (!(await harness.moveCaretTo(span.end))) {
+      return; // cannot position precisely — skip, text stays intact
+    }
+
+    const deleted = await harness.delete(span.text.length);
+
+    // Only the characters actually removed are re-typed, so a cancelled/partial
+    // delete restores exactly what was taken away.
+    const retype = span.text.slice(span.text.length - deleted);
+
+    await wait(run, randomBetween(220, 420), true); // "now let me write it..."
+    await retypeLiteral(run, harness, retype, settings);
+    return;
+  }
+
+  // local-retype: re-type the span word by word, each word backspaced and
+  // re-typed individually so only one small word is ever missing at a time —
+  // the careful, second-guessing look of someone proofreading aloud.
+  const words = wordRuns(span.text);
+
+  for (const word of words) {
+    if (run.cancelled || activeRun !== run) {
+      return;
+    }
+
+    const wordEnd = span.start + word.end;
+
+    if (!(await harness.moveCaretTo(wordEnd))) {
+      continue; // can't position for this word — skip it, text stays intact
+    }
+
+    const deleted = await harness.delete(word.text.length);
+    const retype = word.text.slice(word.text.length - deleted);
+
+    await wait(run, randomBetween(90, 200), true);
+    await retypeLiteral(run, harness, retype, settings);
+  }
+}
+
+/**
+ * Retypes `text` character-by-character with the normal cadence (speed
+ * variance), but WITHOUT introducing new typos or false starts: the review pass
+ * is correcting, not re-drafting, so fresh mistakes would corrupt the verified
+ * text. Stray-char tracking is intentionally left alone — these inserts are the
+ * intended final text, not temporary corrections.
+ */
+async function retypeLiteral(
+  run: RunState,
+  harness: Harness,
+  text: string,
+  settings: TypePilotSettings
+) {
+  for (const char of text) {
+    if (run.cancelled || activeRun !== run) {
+      return;
+    }
+
+    await harness.insert(char);
+    await wait(run, charDelay(char, settings), true);
+  }
+}
+
 function charDelay(char: string, settings: TypePilotSettings) {
   const baseDelay = 60000 / (settings.wpm * 5);
   const variance = settings.speedVariance / 100;
@@ -915,122 +1075,3 @@ function randomBetween(min: number, max: number) {
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
-
-// ---- Bridge IPC (window._typepilot) ----
-
-window.addEventListener("message", (event) => {
-  if (event.source !== window) return;
-  if (event.origin !== window.location.origin) return;
-
-  const data = event.data;
-  if (!data || typeof data !== "object" || data.source !== BRIDGE_REQUEST_SOURCE) {
-    return;
-  }
-
-  void dispatchBridgeRequest(data as BridgeRequest);
-});
-
-async function dispatchBridgeRequest(request: BridgeRequest) {
-  try {
-    switch (request.method) {
-      case "start": {
-        const onSettled = (result: { ok: boolean; error?: string }) => {
-          respondToBridge({
-            source: BRIDGE_RESPONSE_SOURCE,
-            id: request.id,
-            ok: result.ok,
-            error: result.error,
-            status: currentStatus
-          });
-        };
-
-        // startDrip invokes onSettled exactly once — synchronously on kickoff failure,
-        // or asynchronously when runTypePilot exits. Nothing more to do here.
-        startDrip(request.settings, onSettled);
-        return;
-      }
-      case "stop": {
-        // Awaited so the run's unwind (which captures the resumable state after
-        // any in-flight insert settles) has finished before responding.
-        const result = await stopDrip();
-        respondToBridge({
-          source: BRIDGE_RESPONSE_SOURCE,
-          id: request.id,
-          ok: result.ok,
-          status: result.status
-        });
-        return;
-      }
-      case "test": {
-        const onSettled = (result: { ok: boolean; error?: string }) => {
-          respondToBridge({
-            source: BRIDGE_RESPONSE_SOURCE,
-            id: request.id,
-            ok: result.ok,
-            error: result.error,
-            status: currentStatus
-          });
-        };
-        runDiagnostics(onSettled);
-        return;
-      }
-      case "status": {
-        respondToBridge({
-          source: BRIDGE_RESPONSE_SOURCE,
-          id: request.id,
-          ok: true,
-          status: getStatus()
-        });
-        return;
-      }
-    }
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : "Bridge request failed.";
-    respondToBridge({
-      source: BRIDGE_RESPONSE_SOURCE,
-      id: request.id,
-      ok: false,
-      error: detail
-    });
-  }
-}
-
-function respondToBridge(response: BridgeResponse) {
-  window.postMessage(response, window.location.origin);
-}
-
-// ---- API mode (enable/disable bridge from storage) ----
-
-function postBridgeControl(control: BridgeControl) {
-  window.postMessage(control, window.location.origin);
-}
-
-function applyApiMode(enabled: boolean) {
-  if (enabled) {
-    postBridgeControl({
-      source: BRIDGE_CONTROL_SOURCE,
-      action: "enable",
-      version: VERSION
-    });
-    return;
-  }
-
-  // Disable: stop API-induced runs only (side panel-induced runs have no onSettled).
-  if (activeRun?.onSettled) {
-    void stopDrip();
-  }
-  postBridgeControl({ source: BRIDGE_CONTROL_SOURCE, action: "disable" });
-}
-
-void chrome.storage.local
-  .get({ [API_MODE_STORAGE_KEY]: false })
-  .then((result) => {
-    applyApiMode(Boolean(result[API_MODE_STORAGE_KEY]));
-  });
-
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== "local") return;
-  const change = changes[API_MODE_STORAGE_KEY];
-  if (!change) return;
-  applyApiMode(Boolean(change.newValue));
-});
